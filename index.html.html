@@ -1,0 +1,2320 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EXAM MATE" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#15253A" />
+  <title>EXAM MATE — Study Smart, Score Higher</title>
+  <!-- Google Font: IBM Plex Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Thai"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* ======================================================= */
+    /* BASE READING-FRIENDLY TYPOGRAPHY & CSS VARIABLES        */
+    /* ======================================================= */
+    :root {
+      --accent: #1E3A5F;
+      --accent-hover: #162C49;
+      --accent-soft: rgba(30, 58, 95, 0.12);
+      --accent-text: #1E3A5F;
+      --accent-contrast: #FFFFFF;
+    }
+
+    html { font-size: 16.5px; }
+    @media (max-width: 640px) {
+      html { font-size: 16px; }
+    }
+    body {
+      line-height: 1.65;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      scroll-behavior: smooth;
+    }
+
+    /* Mobile Bottom Nav Safe Area & Theme Support */
+    #mobileBottomNav {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+    html[data-ui-theme="paper"] #mobileBottomNav {
+      background-color: #FFFDF9 !important;
+      border-top: 2.5px solid #111827 !important;
+      color: #111827 !important;
+    }
+    html[data-ui-theme="cartoon"] #mobileBottomNav {
+      background-color: #141319 !important;
+      border-top: 2.5px solid #09090B !important;
+      color: #F4F4F5 !important;
+    }
+    html[data-ui-theme="navy-gold"] #mobileBottomNav {
+      background-color: #0B131C !important;
+      border-top: 1.5px solid rgba(253, 224, 71, 0.25) !important;
+      color: #F8FAFC !important;
+    }
+    .bottom-nav-btn.bottom-nav-active {
+      color: var(--accent) !important;
+    }
+    .dark .bottom-nav-btn.bottom-nav-active {
+      color: #38BDF8 !important;
+    }
+    html[data-accent="sage"].dark .bottom-nav-btn.bottom-nav-active { color: #2DD4BF !important; }
+    html[data-accent="amber"].dark .bottom-nav-btn.bottom-nav-active { color: #FBBF24 !important; }
+    html[data-ui-theme="cartoon"] .bottom-nav-btn.bottom-nav-active,
+    html[data-ui-theme="navy-gold"] .bottom-nav-btn.bottom-nav-active {
+      color: #FDE047 !important;
+    }
+
+    /* Clean Scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #334155; }
+
+    /* Dynamic Accent Utility Classes */
+    .accent-bg { background-color: var(--accent) !important; color: var(--accent-contrast) !important; }
+    .accent-bg:hover { background-color: var(--accent-hover) !important; }
+    .accent-text { color: var(--accent-text) !important; }
+    .dark .accent-text { color: #7DD3FC !important; }
+    html[data-accent="sage"].dark .accent-text { color: #5EEAD4 !important; }
+    html[data-accent="ocean"].dark .accent-text { color: #38BDF8 !important; }
+    html[data-accent="amber"].dark .accent-text { color: #FCD34D !important; }
+    .accent-soft-bg { background-color: var(--accent-soft) !important; }
+    .accent-border { border-color: var(--accent) !important; }
+    .accent-stroke { stroke: var(--accent) !important; }
+    .dark .accent-stroke { stroke: #38BDF8 !important; }
+    html[data-accent="sage"].dark .accent-stroke { stroke: #2DD4BF !important; }
+    html[data-accent="amber"].dark .accent-stroke { stroke: #FBBF24 !important; }
+
+    /* Base Card Surface */
+    .edu-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+    }
+    .dark .edu-card {
+      background-color: #1E293B;
+      border: 1px solid #334155;
+    }
+
+    /* ======================================================= */
+    /* UI THEME 1: STANDARD (Soft Warm Ivory / Deep Slate)     */
+    /* ======================================================= */
+    html[data-ui-theme="standard"] body {
+      background-color: #F6F7F2;
+      color: #1E293B;
+    }
+    html[data-ui-theme="standard"].dark body {
+      background-color: #0F172A;
+      color: #F1F5F9;
+    }
+
+    /* ======================================================= */
+    /* UI THEME 2: PAPER (Cream Paper, Black Ink, Hard Shadow) */
+    /* ======================================================= */
+    html[data-ui-theme="paper"] body {
+      background-color: #FDFBF7 !important;
+      color: #111827 !important;
+    }
+    html[data-ui-theme="paper"] header {
+      background-color: rgba(253, 251, 247, 0.96) !important;
+      border-bottom: 2px solid #111827 !important;
+    }
+    html[data-ui-theme="paper"] #sidebar {
+      background-color: #FFFDF9 !important;
+      color: #111827 !important;
+      border-right: 2.5px solid #111827 !important;
+    }
+    html[data-ui-theme="paper"] #sidebar .text-slate-300,
+    html[data-ui-theme="paper"] #sidebar .text-slate-400 {
+      color: #374151 !important;
+    }
+    html[data-ui-theme="paper"] #sidebar .nav-btn {
+      color: #111827 !important;
+    }
+    html[data-ui-theme="paper"] #sidebar .nav-btn.nav-active {
+      background-color: #FEF3C7 !important;
+      color: #111827 !important;
+      border: 2px solid #111827 !important;
+      box-shadow: 3px 3px 0 #111827 !important;
+    }
+    html[data-ui-theme="paper"] .edu-card {
+      background-color: #FFFFFF !important;
+      color: #111827 !important;
+      border: 2px solid #111827 !important;
+      box-shadow: 4px 4px 0 #111827 !important;
+    }
+    html[data-ui-theme="paper"] .edu-card:hover {
+      box-shadow: 5px 5px 0 #111827 !important;
+    }
+    html[data-ui-theme="paper"] input,
+    html[data-ui-theme="paper"] select {
+      background-color: #FFFFFF !important;
+      border: 2px solid #111827 !important;
+      color: #111827 !important;
+    }
+
+    /* ======================================================= */
+    /* UI THEME 3: CARTOON (Purple-Charcoal, Black Border)     */
+    /* ======================================================= */
+    html[data-ui-theme="cartoon"] body {
+      background-color: #1C1B22 !important;
+      color: #F4F4F5 !important;
+    }
+    html[data-ui-theme="cartoon"] header {
+      background-color: rgba(28, 27, 34, 0.96) !important;
+      border-bottom: 2.5px solid #09090B !important;
+    }
+    html[data-ui-theme="cartoon"] #sidebar {
+      background-color: #141319 !important;
+      color: #F4F4F5 !important;
+      border-right: 2.5px solid #09090B !important;
+    }
+    html[data-ui-theme="cartoon"] #sidebar .nav-btn.nav-active {
+      background-color: #FACC15 !important;
+      color: #09090B !important;
+      font-weight: 700 !important;
+      border: 2px solid #09090B !important;
+      box-shadow: 3px 3px 0 #09090B !important;
+    }
+    html[data-ui-theme="cartoon"] .edu-card {
+      background-color: #26242E !important;
+      color: #F4F4F5 !important;
+      border: 2.5px solid #09090B !important;
+      box-shadow: 4px 4px 0 #09090B !important;
+    }
+    html[data-ui-theme="cartoon"] input,
+    html[data-ui-theme="cartoon"] select {
+      background-color: #1C1B22 !important;
+      border: 2px solid #09090B !important;
+      color: #F4F4F5 !important;
+    }
+    html[data-ui-theme="cartoon"] .accent-bg {
+      background-color: #FACC15 !important;
+      color: #09090B !important;
+      border: 2px solid #09090B !important;
+      box-shadow: 2px 2px 0 #09090B !important;
+    }
+    html[data-ui-theme="cartoon"] .accent-text {
+      color: #FACC15 !important;
+    }
+    html[data-ui-theme="cartoon"] .text-slate-600,
+    html[data-ui-theme="cartoon"] .text-slate-500,
+    html[data-ui-theme="cartoon"] .text-slate-700,
+    html[data-ui-theme="cartoon"] .text-slate-800 {
+      color: #E4E4E7 !important;
+    }
+
+    /* ======================================================= */
+    /* UI THEME 4: NAVY-GOLD (Deep Navy #101B27 + Gold #FDE047)*/
+    /* ======================================================= */
+    html[data-ui-theme="navy-gold"] body {
+      background-color: #101B27 !important;
+      color: #F8FAFC !important;
+    }
+    html[data-ui-theme="navy-gold"] header {
+      background-color: rgba(16, 27, 39, 0.96) !important;
+      border-bottom: 1.5px solid rgba(253, 224, 71, 0.25) !important;
+    }
+    html[data-ui-theme="navy-gold"] #sidebar {
+      background-color: #0B131C !important;
+      color: #F8FAFC !important;
+      border-right: 1.5px solid rgba(253, 224, 71, 0.2) !important;
+    }
+    html[data-ui-theme="navy-gold"] #sidebar .nav-btn.nav-active {
+      background-color: rgba(253, 224, 71, 0.16) !important;
+      color: #FDE047 !important;
+      border: 1.5px solid rgba(253, 224, 71, 0.45) !important;
+    }
+    html[data-ui-theme="navy-gold"] .edu-card {
+      background-color: #1A2938 !important;
+      color: #F8FAFC !important;
+      border: 1px solid rgba(253, 224, 71, 0.22) !important;
+    }
+    html[data-ui-theme="navy-gold"] input,
+    html[data-ui-theme="navy-gold"] select {
+      background-color: #101B27 !important;
+      border: 1px solid rgba(253, 224, 71, 0.3) !important;
+      color: #F8FAFC !important;
+    }
+    html[data-ui-theme="navy-gold"] .accent-bg {
+      background-color: #FDE047 !important;
+      color: #101B27 !important;
+      font-weight: 700 !important;
+    }
+    html[data-ui-theme="navy-gold"] .accent-text {
+      color: #FDE047 !important;
+    }
+    html[data-ui-theme="navy-gold"] .text-slate-600,
+    html[data-ui-theme="navy-gold"] .text-slate-500,
+    html[data-ui-theme="navy-gold"] .text-slate-700,
+    html[data-ui-theme="navy-gold"] .text-slate-800 {
+      color: #CBD5E1 !important;
+    }
+
+    /* Active card highlight inside Theme Selector Modal */
+    .theme-card-active {
+      border-color: #FACC15 !important;
+      box-shadow: 0 0 0 2.5px #FACC15 !important;
+    }
+    html[data-ui-theme="paper"] .theme-card-active {
+      background-color: #FEF3C7 !important;
+      border: 2.5px solid #111827 !important;
+      box-shadow: 4px 4px 0 #111827 !important;
+    }
+  </style>
+</head>
+<body class="bg-[#F6F7F2] text-[#1E293B] dark:bg-[#0F172A] dark:text-[#F1F5F9] transition-colors duration-300 antialiased">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <div class="min-h-screen flex">
+    <!-- Mobile / Tablet Overlay -->
+    <div id="mobileOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-[#0B1320]/60 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-[#15253A] dark:bg-[#0B1320] text-white flex flex-col justify-between p-6 border-r border-white/10 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shrink-0">
+      <div>
+        <!-- Brand Logo -->
+        <div class="flex flex-col items-center text-center pt-2 pb-8 relative">
+          <button onclick="toggleSidebar()" class="lg:hidden absolute top-1 right-0 p-2 text-slate-300 hover:text-white rounded-xl" aria-label="ปิดเมนู">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+          <div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center mb-3.5 border border-white/20 shadow-inner">
+            <i data-lucide="book-open" class="w-7 h-7 text-white"></i>
+          </div>
+          <span class="text-xl font-bold tracking-wider">EXAM MATE</span>
+          <span class="text-xs text-slate-300 mt-1">Study Smart, Score Higher</span>
+        </div>
+
+        <!-- 5 Main Navigation Tabs -->
+        <nav class="space-y-2" id="navMenu">
+          <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn nav-active w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-base font-medium accent-bg border border-white/15 transition">
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+            <span>Dashboard</span>
+          </button>
+          <button onclick="switchTab('planner')" data-tab="planner" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-base font-medium text-slate-300 hover:text-white hover:bg-white/10 transition">
+            <i data-lucide="calendar-days" class="w-5 h-5"></i>
+            <span>Study Planner</span>
+          </button>
+          <button onclick="switchTab('library')" data-tab="library" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-base font-medium text-slate-300 hover:text-white hover:bg-white/10 transition">
+            <i data-lucide="library" class="w-5 h-5"></i>
+            <span>Exam Library</span>
+          </button>
+          <button onclick="switchTab('practice')" data-tab="practice" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-base font-medium text-slate-300 hover:text-white hover:bg-white/10 transition">
+            <i data-lucide="check-square" class="w-5 h-5"></i>
+            <span>Practice</span>
+          </button>
+          <button onclick="switchTab('progress')" data-tab="progress" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-base font-medium text-slate-300 hover:text-white hover:bg-white/10 transition">
+            <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
+            <span>My Progress</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Local Profile Card (localStorage Exclusively) -->
+      <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+        <div class="flex items-center gap-2.5 mb-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+          <span id="sidebarUserName" class="text-base font-semibold truncate">โหมดผู้เยี่ยมชม</span>
+        </div>
+        <p class="text-xs text-slate-300 mb-3.5 flex items-center gap-1.5">
+          <i data-lucide="hard-drive" class="w-3.5 h-3.5 shrink-0"></i>
+          <span>บันทึกข้อมูลบนเครื่องอัตโนมัติ</span>
+        </p>
+        <button id="sidebarAuthBtn" onclick="openAuthModal()" class="w-full py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/25 font-medium text-sm flex items-center justify-center gap-2 transition">
+          <i data-lucide="user" class="w-4 h-4"></i>
+          <span>เข้าสู่ระบบ / จัดการบัญชี</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header with 3 SEPARATE UI Controls -->
+      <header class="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 px-4 md:px-8 py-3.5 bg-[#F6F7F2]/95 dark:bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="flex items-center gap-3 flex-1 min-w-[200px] max-w-xl">
+          <button onclick="toggleSidebar()" class="lg:hidden p-2.5 rounded-xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700" aria-label="เปิดเมนู">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+            <input id="globalSearchInput" oninput="handleGlobalSearch(this.value)" type="text" placeholder="ค้นหาชุดข้อสอบ ปี พ.ศ. หรือวิชา เช่น TGAT2 2566..." class="w-full pl-12 pr-4 py-2 rounded-full bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 text-sm md:text-base focus:outline-none focus:ring-2 focus:ring-[#1E3A5F] transition" />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <!-- Control 0: TH / EN Language Toggle Pill -->
+          <div class="flex items-center p-1 rounded-full bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 shadow-xs" title="Switch Language / เปลี่ยนภาษา">
+            <button id="langThBtn" onclick="setLanguage('th')" class="px-2.5 py-1 rounded-full text-xs font-bold accent-bg transition">TH</button>
+            <button id="langEnBtn" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-xs font-bold text-slate-400 hover:text-slate-900 dark:hover:text-white transition">EN</button>
+          </div>
+
+          <!-- Control 1: Accent Color Picker (4 learning-friendly swatches) -->
+          <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700" title="เลือกโทนสีหลัก (Accent Color)">
+            <span class="hidden xl:inline text-xs font-semibold text-slate-500 mr-1">โทนสี:</span>
+            <button onclick="setAccentColor('navy')" data-accent-swatch="navy" title="Navy #1E3A5F" class="accent-swatch w-5 h-5 rounded-full bg-[#1E3A5F] ring-2 ring-offset-1 ring-transparent transition hover:scale-110"></button>
+            <button onclick="setAccentColor('sage')" data-accent-swatch="sage" title="Sage #0F766E" class="accent-swatch w-5 h-5 rounded-full bg-[#0F766E] ring-2 ring-offset-1 ring-transparent transition hover:scale-110"></button>
+            <button onclick="setAccentColor('ocean')" data-accent-swatch="ocean" title="Ocean #0369A1" class="accent-swatch w-5 h-5 rounded-full bg-[#0369A1] ring-2 ring-offset-1 ring-transparent transition hover:scale-110"></button>
+            <button onclick="setAccentColor('amber')" data-accent-swatch="amber" title="Amber #B45309" class="accent-swatch w-5 h-5 rounded-full bg-[#B45309] ring-2 ring-offset-1 ring-transparent transition hover:scale-110"></button>
+          </div>
+
+          <!-- Control 2: UI Theme Style Button ("ธีมสี") -->
+          <button onclick="openThemeModal()" id="uiThemeBtn" title="เลือกธีมสีหน้าเว็บ" class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:opacity-90 transition">
+            <i data-lucide="palette" class="w-4 h-4 accent-text"></i>
+            <span id="uiThemeBtnLabel" class="hidden sm:inline">ธีมสี</span>
+          </button>
+
+          <!-- Control 3: Separate Light / Dark Mode Toggle Pill -->
+          <div class="flex items-center p-1 rounded-full bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 shadow-xs">
+            <button id="lightBtn" onclick="setDarkMode(false)" aria-label="Light Mode" title="โหมดสว่าง" class="p-1.5 rounded-full accent-bg transition">
+              <i data-lucide="sun" class="w-4 h-4"></i>
+            </button>
+            <button id="darkBtn" onclick="setDarkMode(true)" aria-label="Dark Mode" title="โหมดมืด" class="p-1.5 rounded-full text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+              <i data-lucide="moon" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Notification Bell -->
+          <div class="relative">
+            <button onclick="toggleNotifPopover()" class="relative p-2.5 rounded-full bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:opacity-85 transition" aria-label="การแจ้งเตือน">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#B45309] absolute top-1.5 right-1.5"></span>
+            </button>
+            <div id="notifPopover" class="hidden absolute right-0 mt-2 w-80 rounded-2xl edu-card shadow-xl p-4 z-30">
+              <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-200/70 dark:border-slate-700">
+                <span class="text-sm font-bold">การแจ้งเตือนการอ่านหนังสือ</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">วันนี้</span>
+              </div>
+              <div id="notifList" class="space-y-2 text-sm"></div>
+            </div>
+          </div>
+
+          <!-- Profile Avatar + Name -->
+          <button onclick="openAuthModal()" class="flex items-center gap-2 pr-3 pl-1 py-1 rounded-full bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 hover:opacity-90 transition">
+            <span id="headerAvatar" class="w-8 h-8 rounded-full accent-bg flex items-center justify-center font-bold text-xs">
+              EM
+            </span>
+            <span id="headerUserName" class="hidden md:inline text-sm font-semibold max-w-[120px] truncate">ผู้เยี่ยมชม</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: DASHBOARD                                          -->
+      <!-- ========================================================= -->
+      <main id="tab-dashboard" class="tab-content flex-1 px-4 sm:px-5 md:px-8 pt-5 md:pt-6 pb-28 lg:pb-12 max-w-[1440px] w-full mx-auto space-y-6">
+        <!-- Hero Banner -->
+        <div class="relative overflow-hidden rounded-3xl accent-bg p-7 md:p-9 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div class="space-y-2.5 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/15 text-xs font-semibold border border-white/20">
+                <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+                <span>คลังข้อสอบเสมือนจริง 10 ปี (พ.ศ. 2560–2569) • 40 ชุด 2,700 ข้อ</span>
+              </div>
+              <div class="flex items-center gap-2.5 pt-1">
+                <h1 id="heroGreeting" class="text-3xl md:text-4xl font-bold tracking-tight">สวัสดี!</h1>
+                <i data-lucide="sparkles" class="w-6 h-6 text-amber-300"></i>
+              </div>
+              <h2 class="text-xl md:text-2xl font-semibold opacity-95">ฝึกจับเวลาจริงตามโครงสร้าง MyTCAS</h2>
+              <p class="text-base opacity-90">
+                TGAT1 (60 ข้อ) • TGAT2 (80 ข้อ) • TGAT3 (60 ข้อ) • TPAT3 (70 ข้อ) พร้อมเฉลยละเอียดทุกข้อ
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button onclick="switchTab('library')" class="px-6 py-3.5 rounded-2xl bg-white text-[#1E293B] hover:bg-slate-100 text-sm font-bold flex items-center gap-2 shadow-sm transition">
+                <i data-lucide="library" class="w-5 h-5"></i>
+                <span>เลือกชุดข้อสอบ 10 ปี</span>
+              </button>
+              <button onclick="switchTab('practice')" class="px-5 py-3.5 rounded-2xl bg-black/20 hover:bg-black/30 border border-white/25 text-sm font-semibold flex items-center gap-2 transition">
+                <i data-lucide="play" class="w-4 h-4"></i>
+                <span>เริ่มสอบด่วน</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle Row: TGAT / TPAT Countdowns & Weekly Progress -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- TGAT Countdown -->
+          <div class="edu-card rounded-3xl p-6 shadow-xs flex flex-col justify-between min-h-[175px]">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 accent-text font-bold text-base">
+                <i data-lucide="calendar" class="w-5 h-5"></i>
+                <span>TGAT เหลือ</span>
+              </div>
+              <button onclick="openDateModal('tgat')" title="ตั้งวันสอบ TGAT" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="flex items-end justify-between mt-4">
+              <div>
+                <div class="flex items-baseline gap-2">
+                  <span id="dashTgatDays" class="text-5xl font-bold tracking-tight accent-text">45</span>
+                  <span class="text-lg font-semibold opacity-80">วัน</span>
+                </div>
+                <p id="dashTgatDateLabel" class="text-xs opacity-65 mt-1.5"></p>
+              </div>
+              <i data-lucide="hourglass" class="w-11 h-11 opacity-30"></i>
+            </div>
+          </div>
+
+          <!-- TPAT Countdown -->
+          <div class="edu-card rounded-3xl p-6 shadow-xs flex flex-col justify-between min-h-[175px]">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 text-[#0F766E] dark:text-teal-300 font-bold text-base">
+                <i data-lucide="calendar" class="w-5 h-5"></i>
+                <span>TPAT เหลือ</span>
+              </div>
+              <button onclick="openDateModal('tpat')" title="ตั้งวันสอบ TPAT" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="mt-4">
+              <div class="flex items-baseline gap-2">
+                <span id="dashTpatDays" class="text-5xl font-bold tracking-tight text-[#0F766E] dark:text-teal-300">72</span>
+                <span class="text-lg font-semibold opacity-80">วัน</span>
+              </div>
+              <p id="dashTpatDateLabel" class="text-xs opacity-65 mt-1.5"></p>
+            </div>
+          </div>
+
+          <!-- Weekly Study Progress Chart -->
+          <div class="md:col-span-2 edu-card rounded-3xl p-6 shadow-xs flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2 font-bold text-base">
+                <i data-lucide="bar-chart-2" class="w-5 h-5 accent-text"></i>
+                <span>ความคืบหน้าการอ่านหนังสือรายสัปดาห์</span>
+              </div>
+              <button onclick="switchTab('progress')" class="text-sm font-semibold accent-text hover:underline flex items-center gap-1 transition">
+                ดูรายละเอียด <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="flex items-end gap-3 h-32 pt-2">
+              <div class="flex flex-col justify-between h-full text-xs opacity-60 pr-1 select-none">
+                <span>100%</span><span>50%</span><span>0%</span>
+              </div>
+              <div id="weeklyChartBars" class="flex-1 grid grid-cols-7 gap-3 items-end h-full"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Today's Tasks -->
+          <div class="lg:col-span-4 edu-card rounded-3xl p-6 shadow-xs">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2 font-bold text-base">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-[#0F766E] dark:text-emerald-400"></i>
+                <span>งานที่ต้องทำวันนี้</span>
+              </div>
+              <button onclick="switchTab('planner')" class="text-sm font-semibold accent-text hover:underline flex items-center gap-1">
+                ดูทั้งหมด <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div id="dashTaskList" class="space-y-3"></div>
+          </div>
+
+          <!-- Quick Access Cards (TGAT1, TGAT2, TGAT3, TPAT) -->
+          <div class="lg:col-span-5 edu-card rounded-3xl p-6 shadow-xs flex flex-col justify-between space-y-4">
+            <div class="flex items-center gap-2 font-bold text-base">
+              <i data-lucide="zap" class="w-5 h-5 text-[#B45309] dark:text-amber-400"></i>
+              <span>เข้าถึงคลังข้อสอบได้ทันที</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="goToLibraryCategory('TGAT1')" class="p-4 rounded-2xl bg-slate-500/10 hover:bg-slate-500/20 border border-slate-500/20 text-left transition">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-base font-bold accent-text">TGAT1</span>
+                  <i data-lucide="languages" class="w-5 h-5 accent-text"></i>
+                </div>
+                <p class="text-sm font-medium">สื่อสารภาษาอังกฤษ</p>
+                <p class="text-xs opacity-65 mt-0.5">60 ข้อ • 60 นาที</p>
+              </button>
+              <button onclick="goToLibraryCategory('TGAT2')" class="p-4 rounded-2xl bg-slate-500/10 hover:bg-slate-500/20 border border-slate-500/20 text-left transition">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-base font-bold accent-text">TGAT2</span>
+                  <i data-lucide="brain" class="w-5 h-5 accent-text"></i>
+                </div>
+                <p class="text-sm font-medium">การคิดอย่างมีเหตุผล</p>
+                <p class="text-xs opacity-65 mt-0.5">80 ข้อ • 60 นาที</p>
+              </button>
+              <button onclick="goToLibraryCategory('TGAT3')" class="p-4 rounded-2xl bg-slate-500/10 hover:bg-slate-500/20 border border-slate-500/20 text-left transition">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-base font-bold accent-text">TGAT3</span>
+                  <i data-lucide="briefcase" class="w-5 h-5 accent-text"></i>
+                </div>
+                <p class="text-sm font-medium">สมรรถนะการทำงาน</p>
+                <p class="text-xs opacity-65 mt-0.5">60 ข้อ • 60 นาที</p>
+              </button>
+              <button onclick="goToLibraryCategory('TPAT3')" class="p-4 rounded-2xl bg-teal-500/10 hover:bg-teal-500/20 border border-teal-500/25 text-left transition">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-base font-bold text-[#0F766E] dark:text-teal-300">TPAT3</span>
+                  <i data-lucide="cpu" class="w-5 h-5 text-[#0F766E] dark:text-teal-300"></i>
+                </div>
+                <p class="text-sm font-medium">วิทย์ฯ และวิศวกรรมฯ</p>
+                <p class="text-xs opacity-65 mt-0.5">70 ข้อ • 180 นาที</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Latest Score Donut -->
+          <div class="lg:col-span-3 edu-card rounded-3xl p-6 shadow-xs flex flex-col items-center justify-between text-center">
+            <div class="w-full flex items-center gap-2 font-bold text-base">
+              <i data-lucide="award" class="w-5 h-5 text-[#B45309] dark:text-amber-400"></i>
+              <span>ผลการฝึกทำล่าสุด</span>
+            </div>
+            <div class="relative my-3 flex items-center justify-center">
+              <svg class="w-32 h-32 -rotate-90">
+                <circle cx="64" cy="64" r="52" stroke-width="11" fill="transparent" class="stroke-slate-300/40 dark:stroke-slate-700" />
+                <circle id="dashScoreCircle" cx="64" cy="64" r="52" stroke-width="11" fill="transparent" stroke-dasharray="326.7" stroke-dashoffset="49" stroke-linecap="round" class="accent-stroke transition-all duration-700" />
+              </svg>
+              <span id="dashScorePercent" class="absolute text-3xl font-bold accent-text">85%</span>
+            </div>
+            <div class="w-full space-y-3">
+              <div>
+                <p class="text-xs opacity-65">คะแนนเทียบเต็ม 100</p>
+                <p id="dashScoreRatio" class="text-base font-bold">85 / 100</p>
+              </div>
+              <button onclick="switchTab('progress')" class="w-full py-3 px-4 rounded-xl accent-bg text-sm font-bold flex items-center justify-center gap-1.5 transition">
+                ดูรายละเอียด <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: STUDY PLANNER                                      -->
+      <!-- ========================================================= -->
+      <main id="tab-planner" class="tab-content hidden flex-1 px-4 sm:px-5 md:px-8 pt-5 md:pt-6 pb-28 lg:pb-12 max-w-[1440px] w-full mx-auto space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl md:text-3xl font-bold accent-text">Study Planner</h1>
+            <p class="text-base opacity-75 mt-1">วางแผนอ่านหนังสือและกำหนดวันสอบเป้าหมาย TGAT / TPAT</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="openDateModal('tgat')" class="edu-card px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 transition">
+              <i data-lucide="calendar" class="w-4 h-4 accent-text"></i>
+              <span>วันสอบ TGAT: <strong id="plannerTgatText">-</strong></span>
+            </button>
+            <button onclick="openDateModal('tpat')" class="edu-card px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 transition">
+              <i data-lucide="calendar" class="w-4 h-4 text-[#0F766E] dark:text-teal-400"></i>
+              <span>วันสอบ TPAT: <strong id="plannerTpatText">-</strong></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-4 edu-card rounded-3xl p-6 h-fit">
+            <h2 class="font-bold text-lg mb-4 flex items-center gap-2 accent-text">
+              <i data-lucide="plus-circle" class="w-5 h-5"></i>
+              <span>เพิ่มตารางอ่านหนังสือใหม่</span>
+            </h2>
+            <form onsubmit="addStudyTask(event)" class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium opacity-75 mb-1.5">หัวข้อ / เนื้อหาที่จะอ่าน</label>
+                <input id="taskTitleInput" required type="text" placeholder="เช่น ฝึกทำ TGAT2 ปี 2566 ครบ 80 ข้อ" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-base focus:outline-none" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-sm font-medium opacity-75 mb-1.5">หมวดวิชา</label>
+                  <select id="taskSubjectInput" class="w-full px-3 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-base focus:outline-none">
+                    <option value="TGAT1">TGAT1</option>
+                    <option value="TGAT2">TGAT2</option>
+                    <option value="TGAT3">TGAT3</option>
+                    <option value="TPAT3">TPAT3</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium opacity-75 mb-1.5">ระยะเวลา</label>
+                  <select id="taskDurationInput" class="w-full px-3 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-base focus:outline-none">
+                    <option value="1 ชม." selected>1 ชม.</option>
+                    <option value="1.5 ชม.">1.5 ชม.</option>
+                    <option value="2 ชม.">2 ชม.</option>
+                    <option value="3 ชม.">3 ชม.</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-sm font-medium opacity-75 mb-1.5">วันที่</label>
+                  <input id="taskDateInput" type="date" class="w-full px-3 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium opacity-75 mb-1.5">เวลา</label>
+                  <input id="taskTimeInput" type="time" value="17:00" class="w-full px-3 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none" />
+                </div>
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-xl accent-bg font-bold text-base transition">
+                + เพิ่มลงตารางเรียน
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-8 edu-card rounded-3xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div class="flex items-center gap-2">
+                <button onclick="setPlannerFilter('all')" id="pFilter-all" class="planner-filter-btn px-4 py-2 rounded-full text-sm font-semibold accent-bg">ทั้งหมด</button>
+                <button onclick="setPlannerFilter('pending')" id="pFilter-pending" class="planner-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-slate-500/15">ยังไม่เสร็จ</button>
+                <button onclick="setPlannerFilter('done')" id="pFilter-done" class="planner-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-slate-500/15">เสร็จแล้ว</button>
+              </div>
+              <span id="plannerStatsText" class="text-sm font-medium opacity-70">เสร็จแล้ว 0 / 0 รายการ</span>
+            </div>
+            <div id="plannerFullList" class="space-y-3"></div>
+          </div>
+        </div>
+      </main>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: EXAM LIBRARY (10 YEARS / 40 SETS / 2,700 Qs)       -->
+      <!-- ========================================================= -->
+      <main id="tab-library" class="tab-content hidden flex-1 px-4 sm:px-5 md:px-8 pt-5 md:pt-6 pb-28 lg:pb-12 max-w-[1440px] w-full mx-auto space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <h1 class="text-2xl md:text-3xl font-bold accent-text">Exam Library — คลังข้อสอบ 10 ปี</h1>
+            <p class="text-base opacity-75 mt-1">พ.ศ. 2560–2569 ครบ 40 ชุด (2,700 ข้อ) จำนวนข้อและเวลาจริงตามโครงสร้าง MyTCAS</p>
+          </div>
+          <div class="flex flex-wrap items-center p-1.5 rounded-2xl edu-card self-start gap-1">
+            <button onclick="setLibraryMode('sets')" id="libMode-sets" class="px-4 py-2 rounded-xl text-sm font-semibold accent-bg transition">
+              คลังข้อสอบทั้งหมด (40)
+            </button>
+            <button onclick="setLibraryMode('starred')" id="libMode-starred" class="px-4 py-2 rounded-xl text-sm font-semibold opacity-75 transition">
+              ★ ชุดที่ติดดาว (<span id="starredSetCountBadge">0</span>)
+            </button>
+            <button onclick="setLibraryMode('saved')" id="libMode-saved" class="px-4 py-2 rounded-xl text-sm font-semibold opacity-75 transition">
+              ข้อที่บันทึกไว้ (<span id="savedQCountBadge">0</span>)
+            </button>
+            <button onclick="setLibraryMode('wrong')" id="libMode-wrong" class="px-4 py-2 rounded-xl text-sm font-semibold opacity-75 transition">
+              ข้อที่ตอบผิด (<span id="wrongQCountBadge">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div id="librarySetsView" class="space-y-6">
+          <div class="edu-card rounded-3xl p-5 md:p-6 space-y-4">
+            <!-- Era Filter -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-bold accent-text mr-1">ยุคข้อสอบ:</span>
+                <button onclick="setLibraryEra('ALL')" data-era="ALL" class="lib-era-btn px-4 py-2 rounded-full text-sm font-semibold accent-bg transition">
+                  ทั้งหมด (10 ปี)
+                </button>
+                <button onclick="setLibraryEra('NEW')" data-era="NEW" class="lib-era-btn px-4 py-2 rounded-full text-sm font-semibold bg-slate-500/15 transition">
+                  โครงสร้างใหม่ TCAS (2566–2569)
+                </button>
+                <button onclick="setLibraryEra('LEGACY')" data-era="LEGACY" class="lib-era-btn px-4 py-2 rounded-full text-sm font-semibold bg-slate-500/15 transition">
+                  เทียบเคียง GAT/PAT (2560–2565)
+                </button>
+              </div>
+              <span id="libraryResultCount" class="text-sm font-semibold opacity-70"></span>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-500/20">
+              <span class="text-sm font-bold accent-text mr-1">หมวดวิชา:</span>
+              <button onclick="setLibraryCategory('ALL')" data-cat="ALL" class="lib-cat-btn px-3.5 py-1.5 rounded-full text-sm font-semibold accent-bg transition">ทุกวิชา</button>
+              <button onclick="setLibraryCategory('TGAT_GROUP')" data-cat="TGAT_GROUP" class="lib-cat-btn px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-500/15 transition">กลุ่ม TGAT</button>
+              <button onclick="setLibraryCategory('TGAT1')" data-cat="TGAT1" class="lib-cat-btn px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-500/15 transition">TGAT1 (60 ข้อ)</button>
+              <button onclick="setLibraryCategory('TGAT2')" data-cat="TGAT2" class="lib-cat-btn px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-500/15 transition">TGAT2 (80 ข้อ)</button>
+              <button onclick="setLibraryCategory('TGAT3')" data-cat="TGAT3" class="lib-cat-btn px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-500/15 transition">TGAT3 (60 ข้อ)</button>
+              <button onclick="setLibraryCategory('TPAT3')" data-cat="TPAT3" class="lib-cat-btn px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-500/15 transition">TPAT3 (70 ข้อ)</button>
+            </div>
+
+            <!-- Year Selection Grid -->
+            <div class="pt-3 border-t border-slate-500/20 space-y-2">
+              <span class="text-sm font-bold accent-text">เลือกปี พ.ศ. (2560–2569):</span>
+              <div id="yearFilterBar" class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-11 gap-2"></div>
+            </div>
+          </div>
+
+          <div id="examSectionsContainer" class="space-y-8"></div>
+        </div>
+
+        <!-- Saved Questions View -->
+        <div id="librarySavedView" class="hidden space-y-4">
+          <h2 class="text-lg font-bold accent-text">ข้อสอบที่บันทึกไว้ทบทวน (Saved Questions)</h2>
+          <div id="savedQuestionsList" class="space-y-4"></div>
+        </div>
+
+        <!-- Wrong Questions View -->
+        <div id="libraryWrongView" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="text-lg font-bold text-[#BE123C] dark:text-rose-400">คลังข้อที่เคยตอบผิด — ทบทวนจุดพลาดและฝึกทำซ้ำ</h2>
+            <button id="retryWrongBtn" onclick="startWrongQuestionsPractice()" class="px-5 py-2.5 rounded-xl accent-bg text-sm font-bold flex items-center gap-2 transition">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>ฝึกทำข้อที่ผิดซ้ำทั้งหมด</span>
+            </button>
+          </div>
+          <div id="wrongQuestionsList" class="space-y-4"></div>
+        </div>
+      </main>
+
+      <!-- ========================================================= -->
+      <!-- TAB 4: PRACTICE (QUIZ RUNNER)                             -->
+      <!-- ========================================================= -->
+      <main id="tab-practice" class="tab-content hidden flex-1 px-4 sm:px-5 md:px-8 pt-5 md:pt-6 pb-28 lg:pb-12 max-w-[1280px] w-full mx-auto space-y-6">
+        <!-- Intro -->
+        <div id="practiceIntroView" class="edu-card rounded-3xl p-7 md:p-9 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-500/20 pb-5">
+            <div>
+              <h1 class="text-2xl md:text-3xl font-bold accent-text">สนามฝึกทำข้อสอบเสมือนจริง</h1>
+              <p class="text-base opacity-75 mt-1">เลือกปีล่าสุด (พ.ศ. 2569) ด้านล่าง หรือเลือกย้อนหลัง 10 ปีจากคลังข้อสอบ</p>
+            </div>
+            <button onclick="switchTab('library')" class="px-5 py-3 rounded-xl accent-bg text-sm font-bold self-start">
+              เลือกจากทั้ง 10 ปี (40 ชุด) →
+            </button>
+          </div>
+          <div id="practiceQuickSelectGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Active Quiz Runner -->
+        <div id="practiceRunnerView" class="hidden space-y-5">
+          <div class="edu-card rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 sticky top-[68px] sm:top-[76px] z-10 shadow-md">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="quizBadge" class="text-xs font-bold px-3 py-1 rounded-full accent-bg">TGAT1</span>
+                <span id="quizYearBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-500/15">ปี 2569</span>
+                <span id="quizAnsweredSummary" class="text-sm font-medium opacity-70">ตอบแล้ว 0 / 60</span>
+              </div>
+              <h2 id="quizTitle" class="text-lg md:text-xl font-bold accent-text">ชื่อชุดข้อสอบ</h2>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-2 px-4 py-2.5 rounded-2xl accent-soft-bg accent-text font-mono text-base font-bold">
+                <i data-lucide="timer" class="w-5 h-5"></i>
+                <span id="quizTimerDisplay">60:00</span>
+              </div>
+              <button onclick="submitQuiz()" class="px-5 py-2.5 rounded-2xl bg-[#0F766E] hover:bg-[#0d625c] text-white text-sm font-bold transition">
+                ตรวจคำตอบทันที
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-8 edu-card rounded-3xl p-6 md:p-9 space-y-7">
+              <div class="flex items-start justify-between gap-4 border-b border-slate-500/20 pb-4">
+                <div>
+                  <span id="questionCounter" class="text-sm font-bold accent-text uppercase tracking-wider">ข้อที่ 1 / 60</span>
+                  <p id="questionSectionBadge" class="text-sm font-medium opacity-70 mt-1"></p>
+                </div>
+                <button id="bookmarkQuestionBtn" onclick="toggleCurrentQuestionBookmark()" class="flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-400/50 text-sm font-semibold hover:bg-slate-500/10 transition shrink-0">
+                  <i data-lucide="bookmark" class="w-4 h-4"></i>
+                  <span>บันทึกข้อนี้</span>
+                </button>
+              </div>
+
+              <p id="questionStem" class="text-lg md:text-xl font-medium leading-relaxed whitespace-pre-line"></p>
+              <div id="questionChoices" class="space-y-3.5"></div>
+
+              <div class="flex items-center justify-between pt-5 border-t border-slate-500/20">
+                <button id="prevQBtn" onclick="navigateQuestion(-1)" class="px-5 py-3 rounded-xl border border-slate-400/50 text-sm font-bold disabled:opacity-40 hover:bg-slate-500/10 transition">
+                  ← ข้อก่อนหน้า
+                </button>
+                <button id="nextQBtn" onclick="navigateQuestion(1)" class="px-6 py-3 rounded-xl accent-bg text-sm font-bold transition">
+                  ข้อถัดไป →
+                </button>
+              </div>
+            </div>
+
+            <!-- Question Navigator Grid -->
+            <div class="lg:col-span-4 edu-card rounded-3xl p-5 space-y-4 lg:sticky lg:top-[168px]">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold accent-text">แผนผังเลขข้อ</h3>
+                <span class="text-xs opacity-60">คลิกเพื่อข้าม</span>
+              </div>
+              <div class="flex flex-wrap gap-3 text-xs opacity-75">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm accent-bg inline-block"></span> กำลังทำ</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#0F766E]/25 border border-[#0F766E] inline-block"></span> ตอบแล้ว</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm border-2 border-[#B45309] inline-block"></span> บันทึกดาว</span>
+              </div>
+              <div id="quizNavPills" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-2 max-h-[400px] overflow-y-auto pr-1"></div>
+              <button onclick="submitQuiz()" class="w-full py-3 rounded-xl border-2 border-[#0F766E] text-[#0F766E] dark:text-teal-300 text-sm font-bold hover:bg-[#0F766E] hover:text-white transition">
+                ส่งข้อสอบและดูเฉลยทั้งหมด
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grading & Explanation Review -->
+        <div id="practiceResultView" class="hidden space-y-6">
+          <div class="edu-card rounded-3xl p-8 md:p-10 text-center space-y-5">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#0F766E] text-white mx-auto">
+              <i data-lucide="award" class="w-9 h-9"></i>
+            </div>
+            <div>
+              <h2 class="text-2xl md:text-3xl font-bold accent-text">ตรวจคำตอบเรียบร้อยแล้ว!</h2>
+              <p id="resultExamName" class="text-base opacity-75 mt-1"></p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-8 py-2">
+              <div>
+                <p class="text-sm opacity-65">จำนวนข้อที่ถูก</p>
+                <p id="resultScoreText" class="text-3xl font-bold mt-1">0 / 0</p>
+              </div>
+              <div class="hidden sm:block h-12 w-px bg-slate-500/20"></div>
+              <div>
+                <p class="text-sm opacity-65">คะแนนเทียบเต็ม 100</p>
+                <p id="resultPercentText" class="text-3xl font-bold text-[#0F766E] dark:text-teal-300 mt-1">0.00</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button onclick="switchTab('dashboard')" class="px-5 py-3 rounded-xl border border-slate-400/50 text-sm font-bold hover:bg-slate-500/10 transition">
+                กลับหน้า Dashboard
+              </button>
+              <button onclick="resetPracticeToIntro()" class="px-6 py-3 rounded-xl accent-bg text-sm font-bold transition">
+                ทำชุดข้อสอบอื่นต่อ
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-xl font-bold accent-text">เฉลยละเอียดรายข้อ</h3>
+            <div class="flex items-center gap-2">
+              <button id="revFilter-all" onclick="filterResultReview('all')" class="px-4 py-2 rounded-full text-sm font-semibold accent-bg">ทั้งหมด</button>
+              <button id="revFilter-wrong" onclick="filterResultReview('wrong')" class="px-4 py-2 rounded-full text-sm font-semibold bg-slate-500/15">เฉพาะข้อที่ตอบผิด</button>
+            </div>
+          </div>
+          <div id="resultReviewList" class="space-y-4"></div>
+        </div>
+      </main>
+
+      <!-- ========================================================= -->
+      <!-- TAB 5: MY PROGRESS                                        -->
+      <!-- ========================================================= -->
+      <main id="tab-progress" class="tab-content hidden flex-1 px-4 sm:px-5 md:px-8 pt-5 md:pt-6 pb-28 lg:pb-12 max-w-[1440px] w-full mx-auto space-y-6">
+        <div>
+          <h1 class="text-2xl md:text-3xl font-bold accent-text">My Progress</h1>
+          <p class="text-base opacity-75 mt-1">สถิติคะแนนและความก้าวหน้าในการเตรียมสอบทั้งหมดของคุณ</p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="edu-card rounded-3xl p-5">
+            <p class="text-sm opacity-65">คะแนนเฉลี่ยรวม</p>
+            <p id="statAvgScore" class="text-3xl font-bold accent-text mt-2">85%</p>
+          </div>
+          <div class="edu-card rounded-3xl p-5">
+            <p class="text-sm opacity-65">ชุดข้อสอบที่ทำแล้ว</p>
+            <p id="statExamsDone" class="text-3xl font-bold mt-2">1 ชุด</p>
+          </div>
+          <div class="edu-card rounded-3xl p-5">
+            <p class="text-sm opacity-65">ข้อที่บันทึกไว้ทบทวน</p>
+            <p id="statSavedCount" class="text-3xl font-bold text-[#B45309] dark:text-amber-300 mt-2">0 ข้อ</p>
+          </div>
+          <div class="edu-card rounded-3xl p-5">
+            <p class="text-sm opacity-65">ข้อที่ตอบผิด (รอทบทวน)</p>
+            <p id="statWrongCount" class="text-3xl font-bold text-[#BE123C] dark:text-rose-400 mt-2">0 ข้อ</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 edu-card rounded-3xl p-6 space-y-5">
+            <h2 class="font-bold text-lg accent-text">ความแม่นยำแยกตามรายวิชา</h2>
+            <div id="subjectMasteryBars" class="space-y-4"></div>
+          </div>
+          <div class="lg:col-span-7 edu-card rounded-3xl p-6">
+            <h2 class="font-bold text-lg accent-text mb-4">ประวัติการทำข้อสอบล่าสุด</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead>
+                  <tr class="border-b border-slate-500/20 text-xs opacity-65">
+                    <th class="pb-3 font-medium">ชุดข้อสอบ</th>
+                    <th class="pb-3 font-medium">วันที่ทำ</th>
+                    <th class="pb-3 font-medium">คะแนน</th>
+                    <th class="pb-3 font-medium text-right">เปอร์เซ็นต์</th>
+                  </tr>
+                </thead>
+                <tbody id="attemptHistoryBody" class="divide-y divide-slate-500/15"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile / iPad Bottom Navigation Bar -->
+  <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 grid grid-cols-5 px-2 pt-2">
+    <button onclick="switchTab('dashboard')" data-bottom-tab="dashboard" class="bottom-nav-btn bottom-nav-active flex flex-col items-center gap-1 py-1.5 text-xs font-semibold transition">
+      <i data-lucide="layout-dashboard" class="w-5 h-5"></i><span>หน้าแรก</span>
+    </button>
+    <button onclick="switchTab('planner')" data-bottom-tab="planner" class="bottom-nav-btn opacity-70 flex flex-col items-center gap-1 py-1.5 text-xs font-semibold transition">
+      <i data-lucide="calendar-days" class="w-5 h-5"></i><span>ตารางเรียน</span>
+    </button>
+    <button onclick="switchTab('library')" data-bottom-tab="library" class="bottom-nav-btn opacity-70 flex flex-col items-center gap-1 py-1.5 text-xs font-semibold transition">
+      <i data-lucide="library" class="w-5 h-5"></i><span>คลังข้อสอบ</span>
+    </button>
+    <button onclick="switchTab('practice')" data-bottom-tab="practice" class="bottom-nav-btn opacity-70 flex flex-col items-center gap-1 py-1.5 text-xs font-semibold transition">
+      <i data-lucide="check-square" class="w-5 h-5"></i><span>ฝึกทำ</span>
+    </button>
+    <button onclick="switchTab('progress')" data-bottom-tab="progress" class="bottom-nav-btn opacity-70 flex flex-col items-center gap-1 py-1.5 text-xs font-semibold transition">
+      <i data-lucide="bar-chart-2" class="w-5 h-5"></i><span>สถิติ</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: UI THEME SELECTOR -->
+  <div id="themeModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="w-full max-w-lg rounded-t-3xl sm:rounded-3xl edu-card p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold accent-text flex items-center gap-2"><i data-lucide="palette" class="w-5 h-5"></i> เลือกธีมสีหน้าเว็บ</h3>
+        <button onclick="closeThemeModal()" class="p-1.5 rounded-xl opacity-60 hover:opacity-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button onclick="setUiTheme('standard'); closeThemeModal();" data-theme="standard" class="theme-opt-card text-left p-4 rounded-2xl border-2 border-slate-300 dark:border-slate-700 hover:opacity-90 transition">
+          <div class="font-bold text-base">📘 ธีมมาตรฐาน</div>
+          <p class="text-xs opacity-70 mt-1">พื้นสว่าง Warm Ivory / มืด Deep Slate อ่านสบายตา</p>
+        </button>
+        <button onclick="setUiTheme('paper'); closeThemeModal();" data-theme="paper" class="theme-opt-card text-left p-4 rounded-2xl border-2 border-slate-900 bg-[#FDFBF7] text-[#111827] hover:opacity-90 transition">
+          <div class="font-bold text-base">📰 ธีมกระดาษ</div>
+          <p class="text-xs opacity-75 mt-1">พื้นกระดาษครีม ขอบหมึกดำ เงาแข็ง</p>
+        </button>
+        <button onclick="setUiTheme('cartoon'); closeThemeModal();" data-theme="cartoon" class="theme-opt-card text-left p-4 rounded-2xl border-2 border-black bg-[#26242E] text-white hover:opacity-90 transition">
+          <div class="font-bold text-base text-[#FACC15]">🎨 ธีมการ์ตูน</div>
+          <p class="text-xs text-zinc-300 mt-1">เทาถ่าน ขอบดำ เหลืองทอง คมชัด</p>
+        </button>
+        <button onclick="setUiTheme('navy-gold'); closeThemeModal();" data-theme="navy-gold" class="theme-opt-card text-left p-4 rounded-2xl border-2 border-amber-300/40 bg-[#101B27] text-white hover:opacity-90 transition">
+          <div class="font-bold text-base text-[#FDE047]">🌙 ธีมน้ำเงิน-ทอง</div>
+          <p class="text-xs text-slate-300 mt-1">โทนเข้มสีน้ำเงินตัดเหลืองทอง</p>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EXAM DATE SETTINGS -->
+  <div id="dateModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="w-full max-w-md rounded-t-3xl sm:rounded-3xl edu-card p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 id="dateModalTitle" class="text-lg font-bold accent-text">กำหนดวันสอบ</h3>
+        <button onclick="closeDateModal()" class="p-1.5 rounded-xl opacity-60 hover:opacity-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div>
+        <label class="block text-sm font-medium opacity-75 mb-1.5">เลือกวันสอบเป้าหมาย</label>
+        <input id="examDatePicker" type="date" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-base" />
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeDateModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold opacity-70">ยกเลิก</button>
+        <button onclick="saveExamDate()" class="px-5 py-2.5 rounded-xl accent-bg text-sm font-bold">บันทึกวันสอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LOCAL ACCOUNT -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="w-full max-w-md rounded-t-3xl sm:rounded-3xl edu-card p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-500/20 pb-3">
+        <h3 class="text-lg font-bold accent-text">บัญชีผู้ใช้ (บันทึกบนเครื่อง)</h3>
+        <button onclick="closeAuthModal()" class="p-1.5 rounded-xl opacity-60 hover:opacity-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="loggedOutSection">
+        <form onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-sm font-medium opacity-75 mb-1">ชื่อเล่น / ชื่อที่แสดง</label>
+            <input id="authNameInput" required type="text" placeholder="เช่น น้องมิ้นท์" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-base" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium opacity-75 mb-1">อีเมล</label>
+            <input id="authEmailInput" required type="email" placeholder="student@exammate.th" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-base" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl accent-bg text-sm font-bold">บันทึกโปรไฟล์</button>
+        </form>
+      </div>
+      <div id="loggedInSection" class="hidden space-y-4 text-center py-3">
+        <div id="modalUserInitial" class="w-16 h-16 rounded-full accent-bg flex items-center justify-center font-bold text-xl mx-auto">EM</div>
+        <div>
+          <h4 id="modalUserDisplay" class="font-bold text-lg"></h4>
+          <p id="modalUserEmail" class="text-sm opacity-70"></p>
+        </div>
+        <button onclick="handleLogout()" class="px-5 py-2.5 rounded-xl border border-slate-400/50 text-sm font-semibold hover:bg-slate-500/10">ออกจากระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+  <!-- ========================================================= -->
+  <script>
+    // -----------------------------------------------------------
+    // 0. BILINGUAL I18N DICTIONARY (TH / EN)
+    // -----------------------------------------------------------
+    const I18N = {
+      th: {
+        searchPlaceholder: 'ค้นหาชุดข้อสอบ ปี พ.ศ. หรือวิชา เช่น TGAT2 2566...',
+        heroBadge: 'คลังข้อสอบเสมือนจริง 10 ปี (พ.ศ. 2560–2569) • 40 ชุด 2,700 ข้อ',
+        greetingGuest: 'สวัสดี!',
+        greetingUser: (name) => `สวัสดี, ${name}!`,
+        heroTitle: 'ฝึกจับเวลาจริงตามโครงสร้าง MyTCAS',
+        heroSub: 'TGAT1 (60 ข้อ) • TGAT2 (80 ข้อ) • TGAT3 (60 ข้อ) • TPAT3 (70 ข้อ) พร้อมเฉลยละเอียดทุกข้อ',
+        btnSelect10Y: 'เลือกชุดข้อสอบ 10 ปี',
+        btnQuickStart: 'เริ่มสอบด่วน',
+        tgatLeft: 'TGAT เหลือ',
+        tpatLeft: 'TPAT เหลือ',
+        daysUnit: 'วัน',
+        targetPrefix: 'เป้าหมาย',
+        weeklyTitle: 'ความคืบหน้าการอ่านหนังสือรายสัปดาห์',
+        viewDetails: 'ดูรายละเอียด',
+        viewAll: 'ดูทั้งหมด',
+        tasksToday: 'งานที่ต้องทำวันนี้',
+        quickAccess: 'เข้าถึงคลังข้อสอบได้ทันที',
+        latestScore: 'ผลการฝึกทำล่าสุด',
+        scoreOutOf100: 'คะแนนเทียบเต็ม 100',
+        localSaveHint: 'บันทึกข้อมูลบนเครื่องอัตโนมัติ',
+        guestMode: 'โหมดผู้เยี่ยมชม',
+        guestShort: 'ผู้เยี่ยมชม',
+        manageAccount: 'จัดการบัญชีผู้ใช้',
+        loginBtn: 'เข้าสู่ระบบ / จัดการบัญชี',
+        themeBtn: 'ธีมสี',
+        themeLabels: {
+          standard: 'ธีม: มาตรฐาน',
+          paper: 'ธีม: กระดาษ',
+          cartoon: 'ธีม: การ์ตูน',
+          'navy-gold': 'ธีม: น้ำเงิน-ทอง'
+        },
+        nav: { dashboard: 'หน้าแรก', planner: 'ตารางเรียน', library: 'คลังข้อสอบ', practice: 'ฝึกทำ', progress: 'สถิติ' },
+        libTitle: 'Exam Library — คลังข้อสอบ 10 ปี',
+        libSub: 'พ.ศ. 2560–2569 ครบ 40 ชุด (2,700 ข้อ) จำนวนข้อและเวลาจริงตามโครงสร้าง MyTCAS',
+        libModeSets: 'คลังข้อสอบทั้งหมด (40)',
+        libModeStarred: '★ ชุดที่ติดดาว',
+        libModeSaved: 'ข้อที่บันทึกไว้',
+        libModeWrong: 'ข้อที่ตอบผิด',
+        eraLabel: 'ยุคข้อสอบ:',
+        eraAll: 'ทั้งหมด (10 ปี)',
+        eraNew: 'โครงสร้างใหม่ TCAS (2566–2569)',
+        eraLegacy: 'เทียบเคียง GAT/PAT (2560–2565)',
+        catLabel: 'หมวดวิชา:',
+        catAll: 'ทุกวิชา',
+        catTgatGroup: 'กลุ่ม TGAT',
+        yearLabel: 'เลือกปี พ.ศ. (2560–2569):',
+        yearAll: 'ทุกปี',
+        resultCount: (n) => `แสดง ${n} ชุดข้อสอบ`,
+        startExam: 'เริ่มทำข้อสอบ',
+        qUnit: 'ข้อ',
+        minUnit: 'นาที',
+        choiceUnit: 'ตัวเลือก',
+        answeredSummary: (a, t) => `ตอบแล้ว ${a} / ${t}`,
+        submitNow: 'ตรวจคำตอบทันที',
+        qCounter: (c, t) => `ข้อที่ ${c} / ${t}`,
+        bookmarkSave: 'บันทึกข้อนี้',
+        bookmarkSaved: 'บันทึกข้อนี้แล้ว',
+        prevQ: '← ข้อก่อนหน้า',
+        nextQ: 'ข้อถัดไป →',
+        navTitle: 'แผนผังเลขข้อ',
+        navHint: 'คลิกเพื่อข้าม',
+        submitAllBtn: 'ส่งข้อสอบและดูเฉลยทั้งหมด',
+        resultTitle: 'ตรวจคำตอบเรียบร้อยแล้ว!',
+        resultCorrectCount: 'จำนวนข้อที่ถูก',
+        resultScaledScore: 'คะแนนเทียบเต็ม 100',
+        backDash: 'กลับหน้า Dashboard',
+        doAnother: 'ทำชุดข้อสอบอื่นต่อ',
+        reviewTitle: 'เฉลยละเอียดรายข้อ',
+        revAll: 'ทั้งหมด',
+        revWrong: 'เฉพาะข้อที่ตอบผิด',
+        yourAns: 'คำตอบของคุณ',
+        noAns: 'ไม่ได้เลือกคำตอบ',
+        correctAns: 'เฉลยที่ถูกต้อง',
+        explanation: 'คำอธิบาย',
+        correctBadge: '✓ ตอบถูก',
+        wrongBadge: '✗ ตอบผิด',
+        langToast: 'เปลี่ยนภาษาเป็น ภาษาไทย แล้ว',
+        choiceLabels: ['ก', 'ข', 'ค', 'ง', 'จ'],
+        yearPrefix: 'ปี',
+      },
+      en: {
+        searchPlaceholder: 'Search exams, year, or subject e.g. TGAT2 2023...',
+        heroBadge: '10-Year Mock Exam Bank (2017–2026) • 40 Sets, 2,700 Questions',
+        greetingGuest: 'Welcome!',
+        greetingUser: (name) => `Welcome, ${name}!`,
+        heroTitle: 'Real-Time Practice Based on MyTCAS Blueprint',
+        heroSub: 'TGAT1 (60 Qs) • TGAT2 (80 Qs) • TGAT3 (60 Qs) • TPAT3 (70 Qs) with detailed explanations',
+        btnSelect10Y: 'Browse 10-Year Bank',
+        btnQuickStart: 'Quick Practice',
+        tgatLeft: 'TGAT Countdown',
+        tpatLeft: 'TPAT Countdown',
+        daysUnit: 'days',
+        targetPrefix: 'Target',
+        weeklyTitle: 'Weekly Study Progress',
+        viewDetails: 'View Details',
+        viewAll: 'View All',
+        tasksToday: "Today's Study Tasks",
+        quickAccess: 'Quick Subject Access',
+        latestScore: 'Latest Practice Score',
+        scoreOutOf100: 'Score out of 100',
+        localSaveHint: 'Auto-saved on this device',
+        guestMode: 'Guest Mode',
+        guestShort: 'Guest',
+        manageAccount: 'Manage Account',
+        loginBtn: 'Sign In / Profile',
+        themeBtn: 'Theme',
+        themeLabels: {
+          standard: 'Theme: Standard',
+          paper: 'Theme: Paper',
+          cartoon: 'Theme: Cartoon',
+          'navy-gold': 'Theme: Navy-Gold'
+        },
+        nav: { dashboard: 'Home', planner: 'Planner', library: 'Library', practice: 'Practice', progress: 'Progress' },
+        libTitle: 'Exam Library — 10-Year Bank',
+        libSub: '2017–2026 (40 Sets, 2,700 Questions) • Real MyTCAS question counts & timer',
+        libModeSets: 'All Exam Sets (40)',
+        libModeStarred: '★ Starred Sets',
+        libModeSaved: 'Saved Questions',
+        libModeWrong: 'Mistakes Bank',
+        eraLabel: 'Exam Era:',
+        eraAll: 'All (10 Years)',
+        eraNew: 'New TCAS Format (2023–2026)',
+        eraLegacy: 'GAT/PAT Equivalent (2017–2022)',
+        catLabel: 'Subject:',
+        catAll: 'All Subjects',
+        catTgatGroup: 'TGAT Group',
+        yearLabel: 'Select Year (2017–2026):',
+        yearAll: 'All',
+        resultCount: (n) => `Showing ${n} exam sets`,
+        startExam: 'Start Exam',
+        qUnit: 'Qs',
+        minUnit: 'min',
+        choiceUnit: 'choices',
+        answeredSummary: (a, t) => `Answered ${a} / ${t}`,
+        submitNow: 'Submit & Grade',
+        qCounter: (c, t) => `Question ${c} / ${t}`,
+        bookmarkSave: 'Save Question',
+        bookmarkSaved: 'Saved',
+        prevQ: '← Previous',
+        nextQ: 'Next →',
+        navTitle: 'Question Navigator',
+        navHint: 'Tap to jump',
+        submitAllBtn: 'Submit All & View Explanations',
+        resultTitle: 'Exam Graded!',
+        resultCorrectCount: 'Correct Answers',
+        resultScaledScore: 'Scaled Score (100)',
+        backDash: 'Back to Dashboard',
+        doAnother: 'Practice Another Set',
+        reviewTitle: 'Detailed Explanations',
+        revAll: 'All Questions',
+        revWrong: 'Mistakes Only',
+        yourAns: 'Your answer',
+        noAns: 'Unanswered',
+        correctAns: 'Correct answer',
+        explanation: 'Explanation',
+        correctBadge: '✓ Correct',
+        wrongBadge: '✗ Incorrect',
+        langToast: 'Language switched to English',
+        choiceLabels: ['A', 'B', 'C', 'D', 'E'],
+        yearPrefix: 'Year',
+      }
+    };
+
+    function t() {
+      return I18N[appState.lang || 'th'] || I18N.th;
+    }
+
+    function getLangText(val) {
+      if (val && typeof val === 'object' && ('th' in val || 'en' in val)) {
+        return val[appState.lang || 'th'] || val.th || val.en || '';
+      }
+      return val || '';
+    }
+
+    function getDisplayYear(beYear) {
+      return (appState.lang || 'th') === 'en' ? beYear - 543 : beYear;
+    }
+
+    function setLanguage(lang) {
+      appState.lang = lang === 'en' ? 'en' : 'th';
+      document.documentElement.lang = appState.lang;
+      saveState();
+      applyLanguageUI();
+      showToast(t().langToast);
+    }
+
+    function applyLanguageUI() {
+      const tr = t();
+      const isEn = appState.lang === 'en';
+
+      // Update TH / EN header toggle pill
+      const thBtn = document.getElementById('langThBtn');
+      const enBtn = document.getElementById('langEnBtn');
+      if (thBtn && enBtn) {
+        thBtn.className = !isEn
+          ? 'px-2.5 py-1 rounded-full text-xs font-bold accent-bg transition'
+          : 'px-2.5 py-1 rounded-full text-xs font-bold text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+        enBtn.className = isEn
+          ? 'px-2.5 py-1 rounded-full text-xs font-bold accent-bg transition'
+          : 'px-2.5 py-1 rounded-full text-xs font-bold text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+      }
+
+      // Search placeholder & Theme button label
+      const searchEl = document.getElementById('globalSearchInput');
+      if (searchEl) searchEl.placeholder = tr.searchPlaceholder;
+      const themeLabel = document.getElementById('uiThemeBtnLabel');
+      if (themeLabel) themeLabel.textContent = tr.themeLabels[appState.uiTheme || 'standard'] || tr.themeBtn;
+
+      // Mobile Bottom Navigation labels
+      document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+        const key = btn.dataset.bottomTab;
+        const span = btn.querySelector('span');
+        if (span && tr.nav[key]) span.textContent = tr.nav[key];
+      });
+
+      // Re-render all visible sections (including live quiz & results without losing state!)
+      updateAuthUI();
+      renderDashboard();
+      renderPlanner();
+      renderLibrary();
+      renderProgress();
+
+      if (activeQuiz) {
+        document.getElementById('quizYearBadge').textContent = `${tr.yearPrefix} ${getDisplayYear(activeQuiz.year)}`;
+        document.getElementById('quizTitle').textContent = getLangText(activeQuiz.title);
+        renderCurrentQuestion();
+      } else if (lastResultData && !document.getElementById('practiceResultView').classList.contains('hidden')) {
+        document.getElementById('resultExamName').textContent = getLangText(lastResultData.title);
+        filterResultReview('all');
+      } else {
+        renderPracticeIntro();
+      }
+      lucide.createIcons();
+    }
+
+    // 1. REAL MYTCAS BLUEPRINT & 10-YEAR CATALOG (2560–2569 / 2017–2026)
+    const YEARS = [2569, 2568, 2567, 2566, 2565, 2564, 2563, 2562, 2561, 2560];
+
+    const SUBJECT_SPECS = {
+      TGAT1: {
+        group: 'TGAT',
+        name: 'การสื่อสารภาษาอังกฤษ',
+        questionCount: 60,
+        choicesCount: 4,
+        durationMinutes: 60,
+        structureLabel: 'Speaking 30 ข้อ • Reading 30 ข้อ (4 ตัวเลือก)',
+      },
+      TGAT2: {
+        group: 'TGAT',
+        name: 'การคิดอย่างมีเหตุผล',
+        questionCount: 80,
+        choicesCount: 5,
+        durationMinutes: 60,
+        structureLabel: 'ภาษา/ตัวเลข/มิติสัมพันธ์/เหตุผล อย่างละ 20 ข้อ (5 ตัวเลือก)',
+      },
+      TGAT3: {
+        group: 'TGAT',
+        name: 'สมรรถนะการทำงาน',
+        questionCount: 60,
+        choicesCount: 4,
+        durationMinutes: 60,
+        structureLabel: '4 ด้านสมรรถนะ ด้านละ 15 ข้อ (4 ตัวเลือก)',
+      },
+      TPAT3: {
+        group: 'TPAT',
+        name: 'ความถนัดวิทยาศาสตร์ เทคโนโลยี และวิศวกรรมศาสตร์',
+        questionCount: 70,
+        choicesCount: 5,
+        durationMinutes: 180,
+        structureLabel: 'ตัวเลข 15 • มิติ 15 • กลศาสตร์ 15 • วิทย์ 15 • ข่าวสาร 10 (5 ตัวเลือก)',
+      },
+    };
+
+    const ACCENT_PRESETS = {
+      navy:  { main: '#1E3A5F', hover: '#162C49', soft: 'rgba(30, 58, 95, 0.14)', text: '#1E3A5F' },
+      sage:  { main: '#0F766E', hover: '#0D625C', soft: 'rgba(15, 118, 110, 0.14)', text: '#0F766E' },
+      ocean: { main: '#0369A1', hover: '#025582', soft: 'rgba(3, 105, 161, 0.14)', text: '#0369A1' },
+      amber: { main: '#B45309', hover: '#92400E', soft: 'rgba(180, 83, 9, 0.14)', text: '#B45309' },
+    };
+
+    const EXAM_SETS = [];
+    YEARS.forEach(year => {
+      Object.keys(SUBJECT_SPECS).forEach(cat => {
+        const spec = SUBJECT_SPECS[cat];
+        const isLegacy = year <= 2565;
+        EXAM_SETS.push({
+          id: `${cat.toLowerCase()}-${year}`,
+          group: spec.group,
+          category: cat,
+          year,
+          isLegacy,
+          title: `${cat} ${spec.name} ปี ${year}`,
+          badgeText: isLegacy ? 'แนวเทียบเคียง GAT/PAT' : 'โครงสร้างใหม่ TCAS (Mock)',
+          questionCount: spec.questionCount,
+          choicesCount: spec.choicesCount,
+          durationMinutes: spec.durationMinutes,
+          structureLabel: spec.structureLabel,
+        });
+      });
+    });
+
+    // Deterministic Seeded PRNG (Mulberry32)
+    function createRng(seedStr) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        h ^= seedStr.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return function () {
+        h += 0x6d2b79f5;
+        let t = Math.imul(h ^ (h >>> 15), 1 | h);
+        t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function pick(arr, rng) { return arr[Math.floor(rng() * arr.length)]; }
+    function randInt(min, max, rng) { return Math.floor(rng() * (max - min + 1)) + min; }
+    function shuffleWithAnswer(choices, correctIdx, rng) {
+      const arr = choices.map((text, idx) => ({ text, isCorrect: idx === correctIdx }));
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return { choices: arr.map(x => x.text), answer: arr.findIndex(x => x.isCorrect) };
+    }
+
+    // 2. DETERMINISTIC FULL-LENGTH QUESTION GENERATOR
+    function generateQuestionsForSet(setMeta) {
+      const { category, year, id } = setMeta;
+      const rng = createRng(`${id}-v1`);
+      const questions = [];
+
+      if (category === 'TGAT1') {
+        const speakingSituations = [
+          { ctx: 'At a library', q: 'dropping a stack of heavy books', ok: 'Never mind. It happens to everyone.', bad: ['You should pay for the damage.', 'Please leave immediately.', 'How dare you do that?'], exp: 'การตอบรับคำขอโทษอย่างสุภาพและเป็นมิตรควรใช้ Never mind.' },
+          { ctx: 'At a cafe', q: 'the barista brought the wrong drink', ok: 'Excuse me, I actually ordered an iced latte.', bad: ['Give me money back now!', 'Why are you so careless?', 'I hate this coffee shop.'], exp: 'การทักท้วงข้อผิดพลาดอย่างสุภาพควรเริ่มด้วย Excuse me ตามด้วยสิ่งที่สั่งจริง' },
+          { ctx: 'During group work', q: 'a classmate looks stressed about the deadline', ok: 'Would you like me to help with your slides?', bad: ['That is not my problem.', 'You are too slow to finish.', 'Stop complaining and work.'], exp: 'การเสนอความช่วยเหลืออย่างสร้างสรรค์ใช้ Would you like me to help...?' },
+          { ctx: 'On a phone call', q: 'the signal is very weak', ok: 'Could you speak up a little? You are breaking up.', bad: ['Fix your phone right now.', 'I will never call you again.', 'Do not talk so softly.'], exp: 'สำนวน You are breaking up ใช้เมื่อเสียงโทรศัพท์ขาดหาย' },
+          { ctx: 'After an exam', q: 'your friend says she thinks she did poorly', ok: 'Cheer up! You tried your best.', bad: ['I told you to study harder.', 'That is really embarrassing.', 'I already knew you would fail.'], exp: 'การให้กำลังใจเพื่อนควรใช้คำพูดเชิงบวก เช่น Cheer up!' },
+        ];
+        const vocabPairs = [
+          { w: 'enhanced', syn: 'improved', d: ['reduced', 'ignored', 'complicated'], m: 'ยกระดับ/ทำให้ดีขึ้น' },
+          { w: 'crucial', syn: 'essential', d: ['optional', 'minor', 'temporary'], m: 'สำคัญอย่างยิ่ง' },
+          { w: 'mitigate', syn: 'reduce', d: ['increase', 'create', 'ignore'], m: 'บรรเทา/ลดความรุนแรง' },
+          { w: 'abundant', syn: 'plentiful', d: ['scarce', 'empty', 'limited'], m: 'อุดมสมบูรณ์/มีมากมาย' },
+          { w: 'reluctant', syn: 'unwilling', d: ['eager', 'excited', 'certain'], m: 'ลังเล/ไม่เต็มใจ' },
+          { w: 'sustainable', syn: 'long-lasting', d: ['fragile', 'harmful', 'brief'], m: 'ยั่งยืน' },
+          { w: 'concise', syn: 'brief and clear', d: ['lengthy', 'confusing', 'vague'], m: 'กระชับและชัดเจน' },
+          { w: 'postpone', syn: 'delay', d: ['cancel', 'advance', 'finish'], m: 'เลื่อนออกไป' },
+        ];
+        const grammarItems = [
+          { s: 'If I were you, I _______________ a strict study schedule before the exam.', ok: 'would set', d: ['will set', 'had set', 'am setting'], exp: 'Second Conditional: If + V.2, S + would + V.inf' },
+          { s: 'By the time the test starts, we _______________ all the mock papers.', ok: 'will have completed', d: ['completed', 'are completing', 'complete'], exp: 'Future Perfect: By the time + Present Simple, S + will have + V.3' },
+          { s: 'Neither the teacher nor the students _______________ aware of the room change.', ok: 'were', d: ['was', 'is', 'has been'], exp: 'Neither...nor กริยาผันตามประธานตัวหลัง (students พหูพจน์)' },
+          { s: 'The research report _______________ by the committee last Monday.', ok: 'was approved', d: ['approved', 'approves', 'is approving'], exp: 'Passive Voice ในรูป Past Simple (last Monday)' },
+        ];
+        for (let i = 1; i <= 60; i++) {
+          const isSpeaking = i <= 30;
+          const section = isSpeaking ? 'Part 1: Speaking Skill (ข้อ 1–30)' : 'Part 2: Reading & Vocabulary (ข้อ 31–60)';
+          let stem = '', rawChoices = [], exp = '';
+          if (isSpeaking) {
+            const sit = speakingSituations[(i + year) % speakingSituations.length];
+            const names = ['Ploy', 'Nont', 'Mina', 'Ken', 'Beam', 'Pim', 'Tae', 'Fahsai'];
+            const a = pick(names, rng), b = pick(names.filter(n => n !== a), rng);
+            stem = `[${sit.ctx}] Situation: ${sit.q}.\n${a}: "I'm concerned about this situation."\n${b}: "_______________"`;
+            rawChoices = [sit.ok, ...sit.bad];
+            exp = sit.exp;
+          } else if (i % 2 === 1) {
+            const v = vocabPairs[(i + year) % vocabPairs.length];
+            stem = `Choose the word closest in meaning to the word in quotes:\n"The team introduced a *${v.w}* strategy for the ${year - 543} academic campaign."`;
+            rawChoices = [v.syn, ...v.d];
+            exp = `คำว่า "${v.w}" แปลว่า ${v.m} จึงใกล้เคียงกับ "${v.syn}" มากที่สุด`;
+          } else {
+            const g = grammarItems[(i + year) % grammarItems.length];
+            stem = `Complete the sentence with the most grammatically correct choice:\n${g.s}`;
+            rawChoices = [g.ok, ...g.d];
+            exp = g.exp;
+          }
+          const sh = shuffleWithAnswer(rawChoices, 0, rng);
+          questions.push({ id: `${id}-q${i}`, number: i, section, stem, choices: sh.choices, answer: sh.answer, explanation: exp });
+        }
+      } else if (category === 'TGAT2') {
+        const analogies = [
+          ['เข็มทิศ : ทิศทาง', 'เทอร์โมมิเตอร์ : อุณหภูมิ', ['นาฬิกา : เข็ม', 'หนังสือ : ห้องสมุด', 'ดินสอ : ยางลบ', 'รองเท้า : ถนน'], 'เป็นเครื่องมือใช้วัด/บอกสิ่งนั้น'],
+          ['นักบิน : เครื่องบิน', 'กัปตัน : เรือเดินสมุทร', ['ครู : ชอล์ก', 'หมอ : ยา', 'พ่อครัว : ช้อน', 'จิตรกร : พู่กัน'], 'ผู้บังคับ/ควบคุมยานพาหนะ'],
+          ['เมล็ดพันธุ์ : ต้นไม้', 'ไข่ : ลูกนก', ['กิ่งไม้ : ใบ', 'น้ำ : แก้ว', 'ดิน : หิน', 'แสง : โคมไฟ'], 'ต้นกำเนิดที่เจริญเติบโตเป็นสิ่งนั้น'],
+          ['พจนานุกรม : คำศัพท์', 'สารบัญ : บทเรียน', ['ปฏิทิน : นาฬิกา', 'แผนที่ : ดินสอ', 'ตู้เย็น : เตาอบ', 'กระเป๋า : สมุด'], 'แหล่งรวบรวม/อ้างอิงข้อมูล'],
+        ];
+        for (let i = 1; i <= 80; i++) {
+          let section = '', stem = '', rawChoices = [], exp = '';
+          if (i <= 20) {
+            section = 'ด้านที่ 1: ความสามารถทางภาษา (ข้อ 1–20)';
+            const an = analogies[(i + year) % analogies.length];
+            stem = `ความสัมพันธ์คู่คำ "${an[0]}" สอดคล้องกับคู่ใดมากที่สุด?`;
+            rawChoices = [an[1], ...an[2]];
+            exp = `ความสัมพันธ์แบบ ${an[3]} ดังนั้นจึงตรงกับ "${an[1]}"`;
+          } else if (i <= 40) {
+            section = 'ด้านที่ 2: ความสามารถทางตัวเลข (ข้อ 21–40)';
+            if (i % 2 === 1) {
+              const start = randInt(2, 9, rng), mult = randInt(2, 3, rng), add = randInt(1, 5, rng);
+              const seq = [start];
+              for (let k = 0; k < 4; k++) seq.push(seq[seq.length - 1] * mult + add);
+              const ans = seq[4] * mult + add;
+              stem = `จงหาตัวเลขที่หายไปในอนุกรมต่อไปนี้:\n${seq.slice(0, 4).join(', ')}, ${seq[4]}, ___`;
+              rawChoices = [String(ans), String(ans - add - 2), String(ans + 4), String(ans - 10), String(ans + 12)];
+              exp = `รูปแบบคือ (ตัวหน้า × ${mult}) + ${add} ดังนั้น (${seq[4]} × ${mult}) + ${add} = ${ans}`;
+            } else {
+              const disc = [10, 20, 25, 30][randInt(0, 3, rng)], orig = randInt(4, 15, rng) * 100;
+              const paid = orig * (100 - disc) / 100;
+              stem = `ร้านค้าลดราคาหนังสือ ${disc}% จากราคาป้าย หากลูกค้าจ่ายเงินซื้อจริง ${paid} บาท ราคาป้ายเดิมคือเท่าใด?`;
+              rawChoices = [`${orig} บาท`, `${orig - 50} บาท`, `${orig + 50} บาท`, `${orig - 100} บาท`, `${orig + 120} บาท`];
+              exp = `จ่ายจริง ${100 - disc}% ของราคาป้าย → ราคาป้าย = ${paid} × 100 / ${100 - disc} = ${orig} บาท`;
+            }
+          } else if (i <= 60) {
+            section = 'ด้านที่ 3: ความสามารถทางมิติสัมพันธ์ (ข้อ 41–60)';
+            const side = randInt(3, 6, rng), totalCubes = side * side * side, inner = (side - 2) ** 3;
+            const angle = (i % 4 + 1) * 90;
+            if (i % 2 === 1) {
+              stem = `ลูกบาศก์ขนาด ${side}×${side}×${side} ถูกทาสีแดงทุกด้านแล้วตัดเป็นลูกบาศก์เล็ก 1×1×1 จำนวน ${totalCubes} ลูก จะมีกี่ลูกที่ "ไม่ถูกทาสีเลย"?`;
+              rawChoices = [`${inner} ลูก`, `${inner + 1} ลูก`, `${inner + 4} ลูก`, `${Math.max(0, inner - 2)} ลูก`, `${side * 6} ลูก`];
+              exp = `ลูกบาศก์ที่อยู่ด้านในสุดไม่โดนสี = (n - 2)³ = (${side} - 2)³ = ${inner} ลูก`;
+            } else {
+              const net = (angle - 90 + 360) % 360;
+              stem = `หากหมุนตัวอักษร "L" ตามเข็มนาฬิกาเป็นมุม ${angle}° แล้วหมุนทวนเข็ม 90° ทิศทางสุดท้ายเทียบเท่าการหมุนตามเข็มกี่องศา?`;
+              rawChoices = [`${net}°`, `${(net + 90) % 360}°`, `${(net + 180) % 360}°`, `${(net + 270) % 360}°`, `45°`];
+              exp = `ผลลัพธ์สุทธิ = ${angle}° - 90° = ${net}° ตามเข็มนาฬิกา`;
+            }
+          } else {
+            section = 'ด้านที่ 4: ความสามารถทางเหตุผล (ข้อ 61–80)';
+            const topics = ['TGAT1', 'TGAT2', 'คณิตศาสตร์', 'ฟิสิกส์', 'ภาษาไทย'];
+            const t = topics[(i + year) % topics.length];
+            stem = `กำหนดให้:\n1) นักเรียนทุกคนที่สอบได้คะแนนสูงในวิชา ${t} ล้วนฝึกทำโจทย์อย่างสม่ำเสมอ\n2) นัทไม่ได้ฝึกทำโจทย์วิชา ${t} อย่างสม่ำเสมอ\nข้อใดสรุปได้อย่างสมเหตุสมผลที่สุด?`;
+            rawChoices = [`นัทไม่ได้คะแนนสูงในวิชา ${t}`, `นัทสอบได้คะแนนสูงในวิชา ${t}`, `ทุกคนที่ฝึกทำโจทย์จะได้คะแนนเต็ม`, `นัทถนัดวิชาอื่นมากกว่า ${t}`, `ไม่สามารถสรุปได้เลย`];
+            exp = `ตามหลักตรรกศาสตร์ Modus Tollens: ถ้า P → Q และ ~Q สรุปได้ว่า ~P ดังนั้นนัทจึงไม่ได้คะแนนสูงในวิชา ${t}`;
+          }
+          const sh = shuffleWithAnswer(rawChoices, 0, rng);
+          questions.push({ id: `${id}-q${i}`, number: i, section, stem, choices: sh.choices, answer: sh.answer, explanation: exp });
+        }
+      } else if (category === 'TGAT3') {
+        const aspects = [
+          {
+            name: 'ด้านที่ 1: การสร้างคุณค่าและนวัตกรรม',
+            q: [
+              ['ขั้นตอนแรกสุดของกระบวนการ Design Thinking เพื่อแก้ปัญหาให้ผู้ใช้จริงคือข้อใด?', 'Empathize (การทำความเข้าใจผู้ใช้)', ['Testing (การทดสอบ)', 'Prototyping (การสร้างต้นแบบ)', 'Launching (การเปิดตัวสินค้า)'], 'ต้องเข้าใจปัญหาและความต้องการที่แท้จริงของผู้ใช้ก่อนออกแบบ'],
+              ['เมื่อพบว่าระบบลงทะเบียนเรียนออนไลน์โหลดช้าในช่วงเปิดเทอม แนวทางนวัตกรรมที่เหมาะสมที่สุดคือ?', 'วิเคราะห์คอขวดของระบบและออกแบบคิวอัจฉริยะเพื่อลดภาระเซิร์ฟเวอร์', ['ยกเลิกระบบออนไลน์ทั้งหมด', 'ให้นักเรียนมารอหน้าห้องทะเบียน', 'ปิดเว็บไซต์เมื่อมีคนเข้าเยอะ'], 'การแก้ที่ต้นเหตุและใช้เทคโนโลยีช่วยจัดการคิวคือการสร้างคุณค่าที่ยั่งยืน'],
+            ]
+          },
+          {
+            name: 'ด้านที่ 2: การแก้ไขปัญหาที่ซับซ้อน',
+            q: [
+              ['เมื่อข้อมูลจากสองฝ่ายขัดแย้งกันในการประชุมวางแผนโครงงาน คุณควรดำเนินการอย่างไรเป็นอันดับแรก?', 'ตรวจสอบแหล่งที่มาและหลักฐานเชิงประจักษ์ของข้อมูลทั้งสองฝ่าย', ['เชื่อฝ่ายที่เสียงดังกว่า', 'โยนเหรียญตัดสินใจ', 'เลื่อนการประชุมออกไปอย่างไม่มีกำหนด'], 'การตัดสินใจที่ดีต้องตั้งอยู่บนข้อเท็จจริงและข้อมูลที่ตรวจสอบได้'],
+              ['หากเวลาทำโครงงานเหลือเพียงครึ่งเดียวแต่เนื้องานยังค้างอยู่ 60% วิธีใดช่วยจัดการปัญหาได้ดีที่สุด?', 'จัดลำดับความสำคัญเฉพาะส่วนแกนหลัก (MVP) และแบ่งงานตามความถนัดทันที', ['ทำงานเดิมไปเรื่อย ๆ โดยไม่ปรับแผน', 'ยกเลิกโครงงาน', 'โยนงานให้หัวหน้ากลุ่มทำคนเดียว'], 'การตัดงานรองและโฟกัสแกนหลักช่วยให้ส่งมอบงานทันกำหนด'],
+            ]
+          },
+          {
+            name: 'ด้านที่ 3: การบริหารจัดการอารมณ์',
+            q: [
+              ['เมื่อถูกอาจารย์วิจารณ์ผลงานอย่างตรงไปตรงมาต่อหน้าเพื่อนในชั้นเรียน การตอบสนองใดแสดงถึงวุฒิภาวะทางอารมณ์?', 'รับฟังอย่างเปิดใจ จดประเด็นคำแนะนำ และนำกลับไปปรับปรุงงานให้ดีขึ้น', ['โต้เถียงทันทีด้วยอารมณ์โกรธ', 'ร้องไห้และเดินออกจากห้องเรียน', 'กล่าวโทษเพื่อนร่วมกลุ่มทุกคน'], 'วุฒิภาวะทางอารมณ์คือการรับรู้ความรู้สึกตนเองและแยกคำวิจารณ์ออกจากตัวตน'],
+              ['ก่อนเข้าห้องสอบสำคัญแล้วรู้สึกตื่นเต้นจนใจเต้นแรง เทคนิคใดช่วยเรียกสมาธิกลับมาได้เร็วที่สุด?', 'หายใจเข้า-ออกลึก ๆ อย่างช้า ๆ และโฟกัสที่การอ่านโจทย์ทีละข้อ', ['รีบเปิดหนังสือท่องทุกหน้าพร้อมกัน', 'คุยกับเพื่อนเรื่องความกลัวสอบ', 'กังวลเรื่องผลคะแนนก่อนเริ่มสอบ'], 'การฝึกหายใจช่วยกระตุ้นระบบประสาทผ่อนคลายและคืนสมาธิ'],
+            ]
+          },
+          {
+            name: 'ด้านที่ 4: การมีส่วนร่วมและรับผิดชอบต่อสังคม',
+            q: [
+              ['หากพบว่าไฟล์รายงานกลุ่มที่ตนส่งไปผิดเวอร์ชันก่อนถึงกำหนดส่ง 30 นาที ควรทำอย่างไร?', 'รีบแจ้งทีมทันที ส่งไฟล์ที่ถูกต้อง และตรวจสอบจุดแก้ไขร่วมกัน', ['เงียบไว้รอให้เพื่อนทัก', 'โทษระบบอินเทอร์เน็ต', 'ปิดโทรศัพท์หลีกเลี่ยงความกดดัน'], 'ความรับผิดชอบต่อส่วนรวมคือการรีบสื่อสารและแก้ไขปัญหาให้เร็วที่สุด'],
+              ['ในการทำงานอาสาพัฒนาชุมชน ขั้นตอนใดช่วยให้โครงการเกิดประโยชน์ระยะยาวมากที่สุด?', 'ร่วมรับฟังความต้องการจากคนในชุมชนและวางแผนให้ชุมชนดูแลต่อได้เอง', ['ซื้อของไปแจกแล้วถ่ายรูปกลับ', 'ตัดสินใจทุกอย่างแทนคนในพื้นที่', 'จัดกิจกรรมเฉพาะวันหยุดยาว'], 'การพัฒนาที่ยั่งยืนต้องเกิดจากการมีส่วนร่วมของชุมชน'],
+            ]
+          },
+        ];
+        for (let i = 1; i <= 60; i++) {
+          const asp = aspects[Math.floor((i - 1) / 15)];
+          const item = asp.q[(i + year) % asp.q.length];
+          const stem = `[กรณีศึกษาปี ${year} • ข้อ ${i}] ${item[0]}`;
+          const sh = shuffleWithAnswer([item[1], ...item[2]], 0, rng);
+          questions.push({ id: `${id}-q${i}`, number: i, section: asp.name, stem, choices: sh.choices, answer: sh.answer, explanation: item[3] });
+        }
+      } else {
+        const newsItems = [
+          ['เทคโนโลยีใดช่วยให้เซ็นเซอร์ในโรงงานส่งข้อมูลเครื่องจักรขึ้น Cloud เพื่อวิเคราะห์แบบ Real-time?', 'IIoT (Industrial Internet of Things)', ['3D Printing', 'CAD', 'Bluetooth Speaker', 'Optical Disk'], 'IIoT เชื่อมต่ออุปกรณ์อุตสาหกรรมเข้ากับเครือข่ายข้อมูลเรียลไทม์'],
+          ['ข้อใดเป็นพลังงานหมุนเวียนที่ผลิตไฟฟ้าได้จากแสงอาทิตย์โดยไม่ปล่อย CO₂ ขณะใช้งาน?', 'Solar Photovoltaic (โซลาร์เซลล์)', ['ถ่านหินลิกไนต์', 'ก๊าซธรรมชาติ', 'น้ำมันเตา', 'ดีเซล'], 'โซลาร์เซลล์เปลี่ยนพลังงานแสงเป็นไฟฟ้าโดยตรง'],
+          ['โมเดล AI ที่สร้างข้อความ รูปภาพ หรือโค้ดโปรแกรมใหม่จากข้อมูลที่เรียนรู้เรียกว่าอะไร?', 'Generative AI', ['Batch Processing', 'Static Routing', 'Manual Testing', 'File Compression'], 'Generative AI ออกแบบมาเพื่อสร้างคอนเทนต์ใหม่ได้หลากหลาย'],
+        ];
+        for (let i = 1; i <= 70; i++) {
+          let section = '', stem = '', rawChoices = [], exp = '';
+          if (i <= 15) {
+            section = 'ด้านที่ 1: ความถนัดเชิงตัวเลข (ข้อ 1–15)';
+            const a = randInt(2, 8, rng), b = randInt(3, 12, rng), ans = a * b + (year % 10);
+            stem = `เครื่องจักร A ผลิตชิ้นงานได้ ${a} ชิ้นต่อนาที เดินเครื่องนาน ${b} นาทีแล้วรวมกับชิ้นงานตั้งต้นอีก ${year % 10} ชิ้น จะได้ทั้งหมดกี่ชิ้น?`;
+            rawChoices = [`${ans} ชิ้น`, `${ans + 2} ชิ้น`, `${ans - 3} ชิ้น`, `${ans + 5} ชิ้น`, `${ans - 5} ชิ้น`];
+            exp = `คำนวณตรง: (${a} × ${b}) + ${year % 10} = ${ans} ชิ้น`;
+          } else if (i <= 30) {
+            section = 'ด้านที่ 2: ความถนัดเชิงมิติสัมพันธ์ (ข้อ 16–30)';
+            const faces = randInt(3, 5, rng), ans = faces + 2;
+            stem = `รูปทรงปริซึมฐาน ${faces} เหลี่ยม มีจำนวนหน้าทั้งหมด (รวมฐานบน-ล่าง) กี่หน้า?`;
+            rawChoices = [`${ans} หน้า`, `${faces + 1} หน้า`, `${faces * 2} หน้า`, `${faces} หน้า`, `${ans + 2} หน้า`];
+            exp = `ปริซึมฐาน n เหลี่ยม มีหน้าข้าง n หน้า + ฐานบน-ล่าง 2 หน้า = ${faces} + 2 = ${ans} หน้า`;
+          } else if (i <= 45) {
+            section = 'ด้านที่ 3: เชิงกลและฟิสิกส์ประยุกต์ (ข้อ 31–45)';
+            if (i % 2 === 1) {
+              const m = randInt(2, 10, rng), a = randInt(2, 8, rng), F = m * a;
+              stem = `วัตถุมวล ${m} กิโลกรัม วางบนพื้นราบเกลี้ยง ถูกแรงลัพธ์ ${F} นิวตัน กระทำขนานกับพื้น ความเร่งมีค่าเท่าใด?`;
+              rawChoices = [`${a} m/s²`, `${a + 1} m/s²`, `${a + 2} m/s²`, `${m + a} m/s²`, `${F} m/s²`];
+              exp = `จาก ΣF = ma → a = F / m = ${F} / ${m} = ${a} m/s²`;
+            } else {
+              const za = randInt(10, 20, rng), ratio = randInt(2, 4, rng), zb = za * ratio;
+              const na = randInt(2, 5, rng) * 100 * ratio, nb = na / ratio;
+              stem = `เฟืองขับ A มี ${za} ซี่ หมุนด้วยความเร็ว ${na} รอบ/นาที ขบกับเฟืองตาม B ที่มี ${zb} ซี่ เฟือง B หมุนกี่รอบ/นาที?`;
+              rawChoices = [`${nb} รอบ/นาที`, `${na} รอบ/นาที`, `${nb * 2} รอบ/นาที`, `${na * ratio} รอบ/นาที`, `${nb + 50} รอบ/นาที`];
+              exp = `N_A × Z_A = N_B × Z_B → N_B = (${na} × ${za}) / ${zb} = ${nb} รอบ/นาที`;
+            }
+          } else if (i <= 60) {
+            section = 'ด้านที่ 4: ความคิดเชิงวิทยาศาสตร์และเทคโนโลยี (ข้อ 46–60)';
+            const r1 = randInt(2, 6, rng), r2 = randInt(2, 6, rng), v = (r1 + r2) * randInt(2, 4, rng), curr = v / (r1 + r2);
+            stem = `ต่อตัวต้านทาน ${r1} Ω และ ${r2} Ω แบบอนุกรมกับแหล่งจ่าย ${v} โวลต์ กระแสไฟฟ้าในวงจรมีค่าเท่าใด?`;
+            rawChoices = [`${curr} A`, `${curr + 1} A`, `${curr * 2} A`, `${r1 + r2} A`, `${v} A`];
+            exp = `ความต้านทานรวม R = ${r1} + ${r2} = ${r1 + r2} Ω → I = V / R = ${v} / ${r1 + r2} = ${curr} A`;
+          } else {
+            section = 'ด้านที่ 5: ความสนใจข่าวสารความรู้ทางวิทย์ฯ (ข้อ 61–70)';
+            const ni = newsItems[(i + year) % newsItems.length];
+            stem = `[ข่าวสารเทคโนโลยี] ${ni[0]}`;
+            rawChoices = [ni[1], ...ni[2]];
+            exp = ni[3];
+          }
+          const sh = shuffleWithAnswer(rawChoices, 0, rng);
+          questions.push({ id: `${id}-q${i}`, number: i, section, stem, choices: sh.choices, answer: sh.answer, explanation: exp });
+        }
+      }
+      return questions;
+    }
+
+    // 3. STATE MANAGEMENT (localStorage ONLY)
+    const DEFAULT_STATE = {
+      darkMode: false,
+      lang: 'th',             // th | en
+      accentColor: 'navy',    // navy | sage | ocean | amber
+      uiTheme: 'standard',    // standard | paper | cartoon | navy-gold
+      user: null,
+      examDates: {
+        tgat: new Date(Date.now() + 45 * 86400000).toISOString().split('T')[0],
+        tpat: new Date(Date.now() + 72 * 86400000).toISOString().split('T')[0],
+      },
+      weeklyStudy: [
+        { day: 'จ.', pct: 65 },
+        { day: 'อ.', pct: 58 },
+        { day: 'พ.', pct: 52 },
+        { day: 'พฤ.', pct: 48 },
+        { day: 'ศ.', pct: 68 },
+        { day: 'ส.', pct: 78 },
+        { day: 'อา.', pct: 94 },
+      ],
+      tasks: [
+        { id: 1, title: 'ฝึกทำ TGAT1 ปี 2569 (60 ข้อ จับเวลา 60 นาที)', subject: 'TGAT1', date: new Date().toISOString().split('T')[0], time: '09:00', duration: '1 ชม.', done: false },
+        { id: 2, title: 'ฝึกทำ TGAT2 ปี 2568 (80 ข้อ)', subject: 'TGAT2', date: new Date().toISOString().split('T')[0], time: '14:00', duration: '1 ชม.', done: false },
+        { id: 3, title: 'ทบทวนข้อที่ตอบผิดใน TPAT3', subject: 'TPAT3', date: new Date().toISOString().split('T')[0], time: '19:00', duration: '1 ชม.', done: true },
+      ],
+      bookmarkedSets: ['tgat1-2569', 'tpat3-2569'],
+      savedQuestions: [],
+      wrongQuestions: [],
+      attempts: [
+        { id: 'init-1', examId: 'tgat1-2569', examTitle: 'TGAT1 การสื่อสารภาษาอังกฤษ ปี 2569', category: 'TGAT1', date: 'ตัวอย่างเริ่มต้น', score: 85, total: 100, percent: 85 }
+      ]
+    };
+
+    let appState = loadState();
+    let currentEditingDateType = 'tgat';
+    let plannerFilter = 'all';
+    let libraryMode = 'sets';
+    let libraryEraFilter = 'ALL';
+    let libraryYearFilter = 'ALL';
+    let libraryCategory = 'ALL';
+    let librarySearchQuery = '';
+    let activeQuiz = null;
+    let lastResultData = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('exam_mate_full_v1');
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...JSON.parse(raw) };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+    function saveState() {
+      try { localStorage.setItem('exam_mate_full_v1', JSON.stringify(appState)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'px-5 py-3 rounded-2xl accent-bg text-sm font-semibold shadow-lg flex items-center gap-2 transition-all duration-300';
+      el.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i><span>${msg}</span>`;
+      container.appendChild(el);
+      lucide.createIcons();
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2400);
+    }
+
+    // 4. INDEPENDENT UI CONTROLS: ACCENT, THEME, DARK/LIGHT
+    function setAccentColor(colorKey) {
+      const preset = ACCENT_PRESETS[colorKey] || ACCENT_PRESETS.navy;
+      appState.accentColor = colorKey;
+      document.documentElement.setAttribute('data-accent', colorKey);
+      document.documentElement.style.setProperty('--accent', preset.main);
+      document.documentElement.style.setProperty('--accent-hover', preset.hover);
+      document.documentElement.style.setProperty('--accent-soft', preset.soft);
+      document.documentElement.style.setProperty('--accent-text', preset.text);
+
+      document.querySelectorAll('.accent-swatch').forEach(btn => {
+        const active = btn.dataset.accentSwatch === colorKey;
+        btn.classList.toggle('ring-slate-900', active && !appState.darkMode);
+        btn.classList.toggle('ring-white', active && appState.darkMode);
+        btn.classList.toggle('ring-transparent', !active);
+        btn.classList.toggle('scale-110', active);
+      });
+      saveState();
+    }
+
+    function setUiTheme(themeName) {
+      const valid = ['standard', 'paper', 'cartoon', 'navy-gold'];
+      appState.uiTheme = valid.includes(themeName) ? themeName : 'standard';
+      document.documentElement.setAttribute('data-ui-theme', appState.uiTheme);
+      const labels = {
+        'standard': 'ธีม: มาตรฐาน',
+        'paper': 'ธีม: กระดาษ',
+        'cartoon': 'ธีม: การ์ตูน',
+        'navy-gold': 'ธีม: น้ำเงิน-ทอง'
+      };
+      document.getElementById('uiThemeBtnLabel').textContent = labels[appState.uiTheme] || 'ธีมสี';
+      document.querySelectorAll('.theme-opt-card').forEach(c => {
+        c.classList.toggle('theme-card-active', c.dataset.theme === appState.uiTheme);
+      });
+      saveState();
+    }
+
+    function openThemeModal() {
+      const modal = document.getElementById('themeModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.querySelectorAll('.theme-opt-card').forEach(c => {
+        c.classList.toggle('theme-card-active', c.dataset.theme === (appState.uiTheme || 'standard'));
+      });
+    }
+    function closeThemeModal() {
+      document.getElementById('themeModal').classList.add('hidden');
+      document.getElementById('themeModal').classList.remove('flex');
+    }
+
+    function setDarkMode(isDark) {
+      appState.darkMode = isDark;
+      document.documentElement.classList.toggle('dark', isDark);
+      const lightBtn = document.getElementById('lightBtn');
+      const darkBtn = document.getElementById('darkBtn');
+      if (isDark) {
+        darkBtn.className = 'p-1.5 rounded-full accent-bg transition';
+        lightBtn.className = 'p-1.5 rounded-full text-slate-400 hover:text-white transition';
+      } else {
+        lightBtn.className = 'p-1.5 rounded-full accent-bg transition';
+        darkBtn.className = 'p-1.5 rounded-full text-slate-400 hover:text-slate-900 transition';
+      }
+      setAccentColor(appState.accentColor || 'navy');
+      saveState();
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('mobileOverlay').classList.toggle('hidden');
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'nav-btn nav-active w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-base font-medium accent-bg border border-white/15 transition';
+        } else {
+          btn.className = 'nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-base font-medium text-slate-300 hover:text-white hover:bg-white/10 transition';
+        }
+      });
+      document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+        if (btn.dataset.bottomTab === tabId) {
+          btn.classList.add('bottom-nav-active');
+          btn.classList.remove('opacity-70');
+        } else {
+          btn.classList.remove('bottom-nav-active');
+          btn.classList.add('opacity-70');
+        }
+      });
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleGlobalSearch(q) {
+      librarySearchQuery = q.trim().toLowerCase();
+      if (librarySearchQuery.length > 0) {
+        switchTab('library');
+        setLibraryMode('sets');
+      } else {
+        renderLibrary();
+      }
+    }
+
+    function toggleNotifPopover() {
+      const pop = document.getElementById('notifPopover');
+      pop.classList.toggle('hidden');
+      const pending = appState.tasks.filter(t => !t.done);
+      document.getElementById('notifList').innerHTML = pending.length === 0
+        ? `<p class="opacity-65 py-2">เยี่ยมมาก! คุณทำภารกิจวันนี้ครบแล้ว</p>`
+        : pending.map(t => `<div class="p-2.5 rounded-xl bg-slate-500/10 flex items-center justify-between gap-2"><span class="truncate font-medium">${t.title}</span><span class="text-xs opacity-60 shrink-0">${t.time}</span></div>`).join('');
+    }
+
+    // 5. DASHBOARD
+    function calcDaysRemaining(dateStr) {
+      const target = new Date(dateStr);
+      const today = new Date();
+      target.setHours(0, 0, 0, 0);
+      today.setHours(0, 0, 0, 0);
+      return Math.max(0, Math.ceil((target - today) / 86400000));
+    }
+
+    function renderDashboard() {
+      document.getElementById('heroGreeting').textContent = appState.user ? `สวัสดี, ${appState.user.name}!` : 'สวัสดี!';
+      document.getElementById('dashTgatDays').textContent = calcDaysRemaining(appState.examDates.tgat);
+      document.getElementById('dashTpatDays').textContent = calcDaysRemaining(appState.examDates.tpat);
+      document.getElementById('dashTgatDateLabel').textContent = `เป้าหมาย: ${appState.examDates.tgat}`;
+      document.getElementById('dashTpatDateLabel').textContent = `เป้าหมาย: ${appState.examDates.tpat}`;
+
+      document.getElementById('weeklyChartBars').innerHTML = appState.weeklyStudy.map((item, idx) => {
+        const isLast = idx === appState.weeklyStudy.length - 1;
+        return `
+          <div class="flex flex-col items-center h-full justify-end gap-1.5">
+            <div class="w-full max-w-[34px] h-full flex items-end bg-slate-500/15 rounded-t-lg overflow-hidden">
+              <div style="height:${item.pct}%" class="w-full rounded-t-lg transition-all duration-500 ${isLast ? 'accent-bg' : 'bg-slate-400/70'}"></div>
+            </div>
+            <span class="text-xs ${isLast ? 'font-bold accent-text' : 'opacity-65'}">${item.day}</span>
+          </div>`;
+      }).join('');
+
+      document.getElementById('dashTaskList').innerHTML = appState.tasks.slice(0, 4).map(t => `
+        <button onclick="toggleTaskDone(${t.id})" class="w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-500/10 hover:bg-slate-500/15 border border-slate-500/15 text-left transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <i data-lucide="${t.done ? 'check-circle-2' : 'circle'}" class="w-5 h-5 shrink-0 ${t.done ? 'text-[#0F766E] dark:text-teal-400' : 'opacity-50'}"></i>
+            <span class="text-sm truncate ${t.done ? 'line-through opacity-50' : 'font-medium'}">${t.title}</span>
+          </div>
+          <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-500/15">${t.time}</span>
+        </button>`).join('');
+
+      const latest = appState.attempts[0] || { score: 85, total: 100, percent: 85 };
+      const circumference = 2 * Math.PI * 52;
+      document.getElementById('dashScoreCircle').style.strokeDasharray = circumference;
+      document.getElementById('dashScoreCircle').style.strokeDashoffset = circumference - (latest.percent / 100) * circumference;
+      document.getElementById('dashScorePercent').textContent = `${latest.percent}%`;
+      document.getElementById('dashScoreRatio').textContent = `${latest.score} / ${latest.total}`;
+      lucide.createIcons();
+    }
+
+    function openDateModal(type) {
+      currentEditingDateType = type;
+      document.getElementById('dateModalTitle').textContent = type === 'tgat' ? 'กำหนดวันสอบ TGAT' : 'กำหนดวันสอบ TPAT';
+      document.getElementById('examDatePicker').value = appState.examDates[type];
+      document.getElementById('dateModal').classList.remove('hidden');
+      document.getElementById('dateModal').classList.add('flex');
+    }
+    function closeDateModal() {
+      document.getElementById('dateModal').classList.add('hidden');
+      document.getElementById('dateModal').classList.remove('flex');
+    }
+    function saveExamDate() {
+      const val = document.getElementById('examDatePicker').value;
+      if (!val) return;
+      appState.examDates[currentEditingDateType] = val;
+      saveState(); closeDateModal(); renderDashboard(); renderPlanner();
+      showToast(`อัปเดตวันสอบ ${currentEditingDateType.toUpperCase()} เรียบร้อย`);
+    }
+
+    // 6. STUDY PLANNER
+    function renderPlanner() {
+      document.getElementById('plannerTgatText').textContent = `${appState.examDates.tgat} (${calcDaysRemaining(appState.examDates.tgat)} วัน)`;
+      document.getElementById('plannerTpatText').textContent = `${appState.examDates.tpat} (${calcDaysRemaining(appState.examDates.tpat)} วัน)`;
+      if (!document.getElementById('taskDateInput').value) document.getElementById('taskDateInput').value = new Date().toISOString().split('T')[0];
+
+      const doneCount = appState.tasks.filter(t => t.done).length;
+      document.getElementById('plannerStatsText').textContent = `เสร็จแล้ว ${doneCount} / ${appState.tasks.length} รายการ`;
+
+      let filtered = appState.tasks;
+      if (plannerFilter === 'pending') filtered = appState.tasks.filter(t => !t.done);
+      if (plannerFilter === 'done') filtered = appState.tasks.filter(t => t.done);
+
+      document.getElementById('plannerFullList').innerHTML = filtered.length === 0
+        ? `<div class="text-center py-10 text-base opacity-60">ไม่มีรายการในหมวดหมู่นี้</div>`
+        : filtered.map(t => `
+          <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-slate-500/10 border border-slate-500/15">
+            <button onclick="toggleTaskDone(${t.id})" class="flex items-center gap-3.5 min-w-0 flex-1 text-left">
+              <i data-lucide="${t.done ? 'check-circle-2' : 'circle'}" class="w-6 h-6 shrink-0 ${t.done ? 'text-[#0F766E] dark:text-teal-400' : 'opacity-50'}"></i>
+              <div class="min-w-0">
+                <p class="text-base font-semibold truncate ${t.done ? 'line-through opacity-50' : ''}">${t.title}</p>
+                <div class="flex flex-wrap items-center gap-2 mt-1 text-xs opacity-70">
+                  <span class="px-2.5 py-0.5 rounded-md accent-soft-bg accent-text font-bold">${t.subject}</span>
+                  <span>${t.date}</span><span>• ${t.time} (${t.duration})</span>
+                </div>
+              </div>
+            </button>
+            <button onclick="deleteTask(${t.id})" class="p-2 opacity-60 hover:text-[#BE123C] rounded-xl" aria-label="ลบ"><i data-lucide="trash-2" class="w-5 h-5"></i></button>
+          </div>`).join('');
+      lucide.createIcons();
+    }
+
+    function setPlannerFilter(f) {
+      plannerFilter = f;
+      ['all', 'pending', 'done'].forEach(k => {
+        document.getElementById(`pFilter-${k}`).className = k === f
+          ? 'planner-filter-btn px-4 py-2 rounded-full text-sm font-semibold accent-bg'
+          : 'planner-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-slate-500/15';
+      });
+      renderPlanner();
+    }
+
+    function addStudyTask(e) {
+      e.preventDefault();
+      const title = document.getElementById('taskTitleInput').value.trim();
+      if (!title) return;
+      appState.tasks.unshift({
+        id: Date.now(), title,
+        subject: document.getElementById('taskSubjectInput').value,
+        duration: document.getElementById('taskDurationInput').value,
+        date: document.getElementById('taskDateInput').value,
+        time: document.getElementById('taskTimeInput').value || '17:00',
+        done: false
+      });
+      document.getElementById('taskTitleInput').value = '';
+      saveState(); renderPlanner(); renderDashboard();
+      showToast('เพิ่มแผนการอ่านหนังสือแล้ว');
+    }
+
+    function toggleTaskDone(id) {
+      const task = appState.tasks.find(t => t.id === id);
+      if (task) {
+        task.done = !task.done;
+        if (task.done && appState.weeklyStudy[6].pct < 100) appState.weeklyStudy[6].pct = Math.min(100, appState.weeklyStudy[6].pct + 2);
+        saveState(); renderDashboard(); renderPlanner();
+      }
+    }
+    function deleteTask(id) {
+      appState.tasks = appState.tasks.filter(t => t.id !== id);
+      saveState(); renderPlanner(); renderDashboard();
+      showToast('ลบรายการเรียบร้อย');
+    }
+
+    // 7. EXAM LIBRARY
+    function renderYearFilterBar() {
+      const bar = document.getElementById('yearFilterBar');
+      bar.innerHTML = ['ALL', ...YEARS].map(yr => {
+        const active = String(libraryYearFilter) === String(yr);
+        return `<button onclick="setLibraryYear('${yr}')" class="px-2.5 py-2 rounded-xl text-sm font-semibold transition border ${
+          active ? 'accent-bg accent-border' : 'bg-slate-500/10 border-slate-500/20 hover:bg-slate-500/20'
+        }">${yr === 'ALL' ? 'ทุกปี' : yr}</button>`;
+      }).join('');
+    }
+    function setLibraryYear(yr) { libraryYearFilter = yr; renderLibrary(); }
+    function setLibraryEra(era) {
+      libraryEraFilter = era;
+      document.querySelectorAll('.lib-era-btn').forEach(btn => {
+        btn.className = btn.dataset.era === era
+          ? 'lib-era-btn px-4 py-2 rounded-full text-sm font-semibold accent-bg transition'
+          : 'lib-era-btn px-4 py-2 rounded-full text-sm font-semibold bg-slate-500/15 transition';
+      });
+      renderLibrary();
+    }
+    function goToLibraryCategory(cat) { switchTab('library'); setLibraryMode('sets'); setLibraryCategory(cat); }
+    function setLibraryMode(mode) {
+      libraryMode = mode;
+      ['sets', 'starred', 'saved', 'wrong'].forEach(m => {
+        document.getElementById(`libMode-${m}`).className = m === mode
+          ? 'px-4 py-2 rounded-xl text-sm font-semibold accent-bg transition'
+          : 'px-4 py-2 rounded-xl text-sm font-semibold opacity-75 transition';
+      });
+      document.getElementById('librarySetsView').classList.toggle('hidden', mode !== 'sets' && mode !== 'starred');
+      document.getElementById('librarySavedView').classList.toggle('hidden', mode !== 'saved');
+      document.getElementById('libraryWrongView').classList.toggle('hidden', mode !== 'wrong');
+      renderLibrary();
+    }
+    function setLibraryCategory(cat) {
+      libraryCategory = cat;
+      document.querySelectorAll('.lib-cat-btn').forEach(btn => {
+        btn.className = btn.dataset.cat === cat
+          ? 'lib-cat-btn px-3.5 py-1.5 rounded-full text-sm font-semibold accent-bg transition'
+          : 'lib-cat-btn px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-500/15 transition';
+      });
+      renderLibrary();
+    }
+    function toggleBookmarkSet(setId) {
+      if (appState.bookmarkedSets.includes(setId)) {
+        appState.bookmarkedSets = appState.bookmarkedSets.filter(id => id !== setId);
+        showToast('นำออกจากชุดที่ติดดาวแล้ว');
+      } else {
+        appState.bookmarkedSets.push(setId);
+        showToast('บันทึกชุดข้อสอบลงรายการโปรดแล้ว');
+      }
+      saveState(); renderLibrary();
+    }
+
+    function renderExamCard(set) {
+      const isStarred = appState.bookmarkedSets.includes(set.id);
+      const isTpat = set.group === 'TPAT';
+      const badgeCls = isTpat ? 'bg-[#0F766E] text-white' : 'accent-bg';
+      return `
+        <div class="edu-card rounded-3xl p-5 flex flex-col justify-between gap-4 shadow-xs">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-0.5 rounded-full text-xs font-bold ${badgeCls}">${set.category}</span>
+                <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-slate-500/15">ปี ${set.year}</span>
+              </div>
+              <button onclick="toggleBookmarkSet('${set.id}')" class="p-1.5 rounded-xl hover:bg-slate-500/15" aria-label="ติดดาว">
+                <i data-lucide="star" class="w-5 h-5 ${isStarred ? 'fill-[#F59E0B] text-[#F59E0B]' : 'opacity-40'}"></i>
+              </button>
+            </div>
+            <h3 class="font-bold text-base leading-snug">${set.title}</h3>
+            <span class="inline-block text-xs font-medium px-2.5 py-0.5 rounded-md border ${
+              set.isLegacy ? 'border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-300' : 'border-teal-500/40 bg-teal-500/10 text-teal-700 dark:text-teal-300'
+            }">${set.badgeText}</span>
+            <p class="text-xs opacity-70 leading-relaxed">${set.structureLabel}</p>
+          </div>
+          <div class="space-y-3 pt-3 border-t border-slate-500/20">
+            <div class="flex items-center justify-between text-xs font-semibold opacity-80">
+              <span>${set.questionCount} ข้อ</span>
+              <span>${set.durationMinutes} นาที</span>
+              <span>${set.choicesCount} ตัวเลือก</span>
+            </div>
+            <button onclick="startQuizById('${set.id}')" class="w-full py-2.5 rounded-xl ${badgeCls} hover:opacity-90 text-sm font-bold flex items-center justify-center gap-1.5 transition">
+              <span>เริ่มทำข้อสอบ</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function renderLibrary() {
+      renderYearFilterBar();
+      document.getElementById('starredSetCountBadge').textContent = appState.bookmarkedSets.length;
+      document.getElementById('savedQCountBadge').textContent = appState.savedQuestions.length;
+      document.getElementById('wrongQCountBadge').textContent = appState.wrongQuestions.length;
+
+      const filtered = EXAM_SETS.filter(set => {
+        if (libraryMode === 'starred' && !appState.bookmarkedSets.includes(set.id)) return false;
+        const matchEra = libraryEraFilter === 'ALL' || (libraryEraFilter === 'NEW' && !set.isLegacy) || (libraryEraFilter === 'LEGACY' && set.isLegacy);
+        const matchYear = libraryYearFilter === 'ALL' || String(set.year) === String(libraryYearFilter);
+        const matchCat = libraryCategory === 'ALL' || (libraryCategory === 'TGAT_GROUP' && set.group === 'TGAT') || set.category === libraryCategory;
+        const matchSearch = !librarySearchQuery || set.title.toLowerCase().includes(librarySearchQuery) || set.category.toLowerCase().includes(librarySearchQuery) || String(set.year).includes(librarySearchQuery);
+        return matchEra && matchYear && matchCat && matchSearch;
+      });
+
+      document.getElementById('libraryResultCount').textContent = `แสดง ${filtered.length} ชุดข้อสอบ`;
+      const container = document.getElementById('examSectionsContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="edu-card rounded-3xl p-12 text-center text-base opacity-60">ไม่พบชุดข้อสอบที่ตรงกับตัวกรอง</div>`;
+      } else {
+        const sectionsMeta = [
+          { key: 'TGAT1', groupLabel: 'กลุ่มที่ 1: TGAT (ความถนัดทั่วไป)', title: 'TGAT1 — การสื่อสารภาษาอังกฤษ', sub: '60 ข้อ • 60 นาที • 4 ตัวเลือก' },
+          { key: 'TGAT2', groupLabel: 'กลุ่มที่ 1: TGAT (ความถนัดทั่วไป)', title: 'TGAT2 — การคิดอย่างมีเหตุผล', sub: '80 ข้อ • 60 นาที • 5 ตัวเลือก' },
+          { key: 'TGAT3', groupLabel: 'กลุ่มที่ 1: TGAT (ความถนัดทั่วไป)', title: 'TGAT3 — สมรรถนะการทำงาน', sub: '60 ข้อ • 60 นาที • 4 ตัวเลือก' },
+          { key: 'TPAT3', groupLabel: 'กลุ่มที่ 2: TPAT (ความถนัดวิชาชีพ)', title: 'TPAT3 — วิทยาศาสตร์ เทคโนโลยี และวิศวกรรมศาสตร์', sub: '70 ข้อ • 180 นาที • 5 ตัวเลือก' },
+        ];
+        container.innerHTML = sectionsMeta.map(sec => {
+          const items = filtered.filter(s => s.category === sec.key);
+          if (items.length === 0) return '';
+          return `
+            <section class="space-y-4">
+              <div class="flex flex-wrap items-end justify-between gap-2 pb-2.5 border-b border-slate-500/20">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider opacity-60">${sec.groupLabel}</span>
+                  <h2 class="text-xl font-bold mt-0.5 ${sec.key === 'TPAT3' ? 'text-[#0F766E] dark:text-teal-300' : 'accent-text'}">${sec.title}</h2>
+                </div>
+                <span class="text-sm font-medium opacity-65">${sec.sub} • แสดง ${items.length} ปี</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">${items.map(renderExamCard).join('')}</div>
+            </section>`;
+        }).join('');
+      }
+
+      document.getElementById('savedQuestionsList').innerHTML = appState.savedQuestions.length === 0
+        ? `<div class="edu-card rounded-3xl p-12 text-center text-base opacity-60">ยังไม่มีข้อสอบที่กดบันทึกไว้</div>`
+        : appState.savedQuestions.map((q, idx) => `
+          <div class="edu-card rounded-3xl p-6 md:p-7 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-3 py-1 rounded-full accent-soft-bg accent-text">${q.category} • ${q.examTitle}</span>
+              <button onclick="removeSavedQuestion(${idx})" class="text-sm font-semibold opacity-60 hover:text-[#BE123C]">ลบออก</button>
+            </div>
+            <p class="text-lg font-medium leading-relaxed whitespace-pre-line">${q.stem}</p>
+            <div class="p-4 rounded-2xl bg-slate-500/10 text-base space-y-1.5">
+              <p class="font-bold text-[#0F766E] dark:text-teal-400">✓ เฉลย: ${q.choices[q.answer]}</p>
+              <p class="opacity-80">${q.explanation}</p>
+            </div>
+          </div>`).join('');
+
+      const retryBtn = document.getElementById('retryWrongBtn');
+      if (appState.wrongQuestions.length === 0) {
+        retryBtn.classList.add('hidden');
+        document.getElementById('wrongQuestionsList').innerHTML = `<div class="edu-card rounded-3xl p-12 text-center text-base opacity-60">ยังไม่มีประวัติข้อที่ตอบผิด เยี่ยมมาก!</div>`;
+      } else {
+        retryBtn.classList.remove('hidden');
+        document.getElementById('wrongQuestionsList').innerHTML = appState.wrongQuestions.map((q, idx) => `
+          <div class="edu-card rounded-3xl p-6 md:p-7 space-y-4 border-l-4 border-l-[#BE123C]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-rose-500/15 text-[#BE123C] dark:text-rose-300">${q.category} • ${q.examTitle}</span>
+              <button onclick="removeWrongQuestion(${idx})" class="text-sm font-semibold opacity-70 hover:text-[#0F766E]">เข้าใจแล้ว (นำออก)</button>
+            </div>
+            <p class="text-lg font-medium leading-relaxed whitespace-pre-line">${q.stem}</p>
+            <div class="p-4 rounded-2xl bg-slate-500/10 text-base space-y-2">
+              <p class="text-[#BE123C] dark:text-rose-400 font-semibold">✗ คำตอบที่คุณเลือก: ${q.userChoice !== null ? q.choices[q.userChoice] : 'ไม่ได้ตอบ'}</p>
+              <p class="text-[#0F766E] dark:text-teal-400 font-bold">✓ เฉลย: ${q.choices[q.answer]}</p>
+              <p class="opacity-80 pt-2 border-t border-slate-500/20">${q.explanation}</p>
+            </div>
+          </div>`).join('');
+      }
+      lucide.createIcons();
+    }
+    function removeSavedQuestion(idx) { appState.savedQuestions.splice(idx, 1); saveState(); renderLibrary(); showToast('นำออกจากข้อที่บันทึกแล้ว'); }
+    function removeWrongQuestion(idx) { appState.wrongQuestions.splice(idx, 1); saveState(); renderLibrary(); showToast('อัปเดตคลังทบทวนเรียบร้อย'); }
+
+    // 8. PRACTICE QUIZ RUNNER
+    function renderPracticeIntro() {
+      if (activeQuiz) return;
+      document.getElementById('practiceIntroView').classList.remove('hidden');
+      document.getElementById('practiceRunnerView').classList.add('hidden');
+      document.getElementById('practiceResultView').classList.add('hidden');
+
+      document.getElementById('practiceQuickSelectGrid').innerHTML = EXAM_SETS.filter(s => s.year === 2569).map(set => `
+        <div class="p-5 rounded-2xl bg-slate-500/10 border border-slate-500/20 flex items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full ${set.group === 'TPAT' ? 'bg-teal-500/20 text-[#0F766E] dark:text-teal-300' : 'accent-soft-bg accent-text'}">${set.category} • ปี ${set.year}</span>
+            <h3 class="font-bold text-base mt-2.5">${set.title}</h3>
+            <p class="text-sm opacity-70 mt-1">${set.questionCount} ข้อ • ${set.durationMinutes} นาที • ${set.choicesCount} ตัวเลือก</p>
+          </div>
+          <button onclick="startQuizById('${set.id}')" class="shrink-0 px-5 py-3 rounded-xl accent-bg text-sm font-bold transition">เริ่มสอบ</button>
+        </div>`).join('');
+    }
+    function startQuizById(setId) {
+      const set = EXAM_SETS.find(s => s.id === setId);
+      if (!set) return;
+      startQuizSession(set.id, set.title, set.category, set.year, generateQuestionsForSet(set), set.durationMinutes * 60);
+    }
+    function startWrongQuestionsPractice() {
+      if (appState.wrongQuestions.length === 0) return;
+      startQuizSession('wrong-retry', 'ชุดทบทวนข้อที่เคยตอบผิด', 'ทบทวน', 2569, appState.wrongQuestions, appState.wrongQuestions.length * 60);
+    }
+    function startQuizSession(id, title, category, year, questions, totalSeconds) {
+      if (activeQuiz && activeQuiz.timerId) clearInterval(activeQuiz.timerId);
+      activeQuiz = { id, title, category, year, questions, answers: new Array(questions.length).fill(null), currentIndex: 0, secondsLeft: totalSeconds, timerId: null };
+      switchTab('practice');
+      document.getElementById('practiceIntroView').classList.add('hidden');
+      document.getElementById('practiceResultView').classList.add('hidden');
+      document.getElementById('practiceRunnerView').classList.remove('hidden');
+      document.getElementById('quizBadge').textContent = category;
+      document.getElementById('quizYearBadge').textContent = `${t().yearPrefix} ${getDisplayYear(year)}`;
+      document.getElementById('quizTitle').textContent = getLangText(title);
+      updateTimerUI();
+      activeQuiz.timerId = setInterval(() => { activeQuiz.secondsLeft--; updateTimerUI(); if (activeQuiz.secondsLeft <= 0) submitQuiz(); }, 1000);
+      renderCurrentQuestion();
+    }
+    function updateTimerUI() {
+      if (!activeQuiz) return;
+      const hrs = Math.floor(activeQuiz.secondsLeft / 3600);
+      const mins = Math.floor((activeQuiz.secondsLeft % 3600) / 60).toString().padStart(2, '0');
+      const secs = (activeQuiz.secondsLeft % 60).toString().padStart(2, '0');
+      document.getElementById('quizTimerDisplay').textContent = hrs > 0 ? `${hrs}:${mins}:${secs}` : `${mins}:${secs}`;
+    }
+    function renderCurrentQuestion() {
+      const q = activeQuiz.questions[activeQuiz.currentIndex];
+      const total = activeQuiz.questions.length;
+      document.getElementById('quizAnsweredSummary').textContent = `ตอบแล้ว ${activeQuiz.answers.filter(a => a !== null).length} / ${total}`;
+
+      document.getElementById('quizNavPills').innerHTML = activeQuiz.questions.map((item, i) => {
+        const isCurrent = i === activeQuiz.currentIndex;
+        const isAnswered = activeQuiz.answers[i] !== null;
+        const isSaved = appState.savedQuestions.some(sq => sq.id === item.id);
+        let cls = 'h-9 rounded-xl text-xs font-bold border transition ';
+        if (isCurrent) cls += 'accent-bg accent-border';
+        else if (isAnswered) cls += 'bg-[#0F766E]/20 text-[#0F766E] border-[#0F766E]/40 dark:text-teal-300';
+        else cls += 'bg-slate-500/10 border-slate-500/20';
+        if (isSaved) cls += ' ring-2 ring-[#B45309]';
+        return `<button onclick="jumpToQuestion(${i})" class="${cls}">${i + 1}</button>`;
+      }).join('');
+      document.getElementById('questionCounter').textContent = t().qCounter(activeQuiz.currentIndex + 1, total);
+      document.getElementById('questionSectionBadge').textContent = getLangText(q.section || '');
+      document.getElementById('questionStem').textContent = getLangText(q.stem);
+
+      const isBookmarked = appState.savedQuestions.some(sq => sq.id === q.id);
+      document.getElementById('bookmarkQuestionBtn').innerHTML = `<i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-[#B45309] text-[#B45309]' : ''}"></i><span>${isBookmarked ? t().bookmarkSaved : t().bookmarkSave}</span>`;
+
+      const labels = t().choiceLabels;
+      const choiceList = (q.choices && typeof q.choices === 'object' && !Array.isArray(q.choices))
+        ? getLangText(q.choices)
+        : q.choices;
+      document.getElementById('questionChoices').innerHTML = choiceList.map((choice, idx) => {
+        const selected = activeQuiz.answers[activeQuiz.currentIndex] === idx;
+        return `
+          <button onclick="selectAnswer(${idx})" class="w-full min-h-[56px] flex items-center gap-4 p-4 md:p-5 rounded-2xl border-2 text-left transition active:scale-[0.99] ${
+            selected ? 'accent-bg accent-border font-semibold shadow-sm' : 'bg-slate-500/5 hover:bg-slate-500/10 border-slate-500/20'
+          }">
+            <span class="w-9 h-9 shrink-0 rounded-xl flex items-center justify-center text-base font-bold border ${selected ? 'border-white/40 bg-black/15' : 'border-slate-500/30'}">${labels[idx] || idx + 1}</span>
+            <span class="text-base md:text-lg leading-snug">${getLangText(choice)}</span>
+          </button>`;
+      }).join('');
+
+      document.getElementById('prevQBtn').disabled = activeQuiz.currentIndex === 0;
+      document.getElementById('prevQBtn').textContent = t().prevQ;
+      document.getElementById('nextQBtn').textContent = activeQuiz.currentIndex === total - 1 ? `${t().submitNow} →` : t().nextQ;
+      lucide.createIcons();
+    }
+    function selectAnswer(idx) { activeQuiz.answers[activeQuiz.currentIndex] = idx; renderCurrentQuestion(); }
+    function jumpToQuestion(idx) { activeQuiz.currentIndex = idx; renderCurrentQuestion(); }
+    function navigateQuestion(delta) {
+      const next = activeQuiz.currentIndex + delta;
+      if (next >= activeQuiz.questions.length) { submitQuiz(); return; }
+      if (next >= 0) { activeQuiz.currentIndex = next; renderCurrentQuestion(); }
+    }
+    function toggleCurrentQuestionBookmark() {
+      const q = activeQuiz.questions[activeQuiz.currentIndex];
+      const existingIdx = appState.savedQuestions.findIndex(sq => sq.id === q.id);
+      if (existingIdx > -1) { appState.savedQuestions.splice(existingIdx, 1); showToast('ยกเลิกการบันทึกข้อสอบนี้'); }
+      else { appState.savedQuestions.unshift({ ...q, examTitle: activeQuiz.title, category: activeQuiz.category }); showToast('บันทึกข้อสอบลงคลังทบทวนแล้ว'); }
+      saveState(); renderCurrentQuestion();
+    }
+    function submitQuiz() {
+      if (!activeQuiz) return;
+      clearInterval(activeQuiz.timerId);
+      let correctCount = 0;
+      const total = activeQuiz.questions.length;
+      const reviewItems = [];
+      activeQuiz.questions.forEach((q, idx) => {
+        const userAns = activeQuiz.answers[idx];
+        const isCorrect = userAns === q.answer;
+        if (isCorrect) {
+          correctCount++;
+          appState.wrongQuestions = appState.wrongQuestions.filter(wq => wq.id !== q.id);
+        } else {
+          appState.wrongQuestions = appState.wrongQuestions.filter(wq => wq.id !== q.id);
+          appState.wrongQuestions.unshift({ ...q, userChoice: userAns, examTitle: activeQuiz.title, category: activeQuiz.category });
+        }
+        reviewItems.push({ ...q, userAns, isCorrect, idx });
+      });
+      const score100 = Math.round((correctCount / total) * 100);
+      appState.attempts.unshift({
+        id: 'att-' + Date.now(), examId: activeQuiz.id, examTitle: activeQuiz.title, category: activeQuiz.category,
+        date: new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' }),
+        score: score100, total: 100, percent: score100
+      });
+      saveState();
+      lastResultData = { title: activeQuiz.title, correctCount, total, score100, reviewItems };
+      document.getElementById('practiceRunnerView').classList.add('hidden');
+      document.getElementById('practiceResultView').classList.remove('hidden');
+      document.getElementById('resultExamName').textContent = activeQuiz.title;
+      document.getElementById('resultScoreText').textContent = `${correctCount} / ${total} ข้อ`;
+      document.getElementById('resultPercentText').textContent = `${((correctCount / total) * 100).toFixed(2)}`;
+      activeQuiz = null;
+      filterResultReview('all');
+      lucide.createIcons();
+    }
+    function filterResultReview(mode) {
+      ['all', 'wrong'].forEach(m => {
+        document.getElementById(`revFilter-${m}`).className = m === mode ? 'px-4 py-2 rounded-full text-sm font-semibold accent-bg' : 'px-4 py-2 rounded-full text-sm font-semibold bg-slate-500/15';
+      });
+      if (!lastResultData) return;
+      const list = mode === 'wrong' ? lastResultData.reviewItems.filter(r => !r.isCorrect) : lastResultData.reviewItems;
+      document.getElementById('resultReviewList').innerHTML = list.length === 0
+        ? `<div class="edu-card rounded-3xl p-10 text-center text-base opacity-60">ยอดเยี่ยม! ไม่มีข้อที่ตอบผิดในชุดนี้</div>`
+        : list.map(q => `
+          <div class="edu-card rounded-3xl p-6 md:p-7 border-l-4 ${q.isCorrect ? 'border-l-[#0F766E]' : 'border-l-[#BE123C]'} space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold accent-text">ข้อที่ ${q.idx + 1} • ${q.section || ''}</span>
+              <span class="text-xs font-bold px-3 py-1 rounded-full ${q.isCorrect ? 'bg-[#0F766E]/15 text-[#0F766E] dark:text-teal-300' : 'bg-[#BE123C]/15 text-[#BE123C] dark:text-rose-300'}">${q.isCorrect ? '✓ ตอบถูก' : '✗ ตอบผิด'}</span>
+            </div>
+            <p class="text-lg font-medium leading-relaxed whitespace-pre-line">${q.stem}</p>
+            <div class="p-4 rounded-2xl bg-slate-500/10 text-base space-y-2">
+              <p class="${q.isCorrect ? 'text-[#0F766E] dark:text-teal-400' : 'text-[#BE123C] dark:text-rose-400'} font-semibold">คำตอบของคุณ: ${q.userAns !== null ? q.choices[q.userAns] : 'ไม่ได้เลือกคำตอบ'}</p>
+              <p class="text-[#0F766E] dark:text-teal-400 font-bold">เฉลยที่ถูกต้อง: ${q.choices[q.answer]}</p>
+              <p class="opacity-80 pt-2 border-t border-slate-500/20"><strong>คำอธิบาย:</strong> ${q.explanation}</p>
+            </div>
+          </div>`).join('');
+    }
+    function resetPracticeToIntro() { activeQuiz = null; renderPracticeIntro(); }
+
+    // 9. MY PROGRESS & LOCAL ACCOUNT
+    function renderProgress() {
+      const totalAttempts = appState.attempts.length;
+      const avg = totalAttempts > 0 ? Math.round(appState.attempts.reduce((acc, a) => acc + a.percent, 0) / totalAttempts) : 0;
+      document.getElementById('statAvgScore').textContent = `${avg}%`;
+      document.getElementById('statExamsDone').textContent = `${totalAttempts} ชุด`;
+      document.getElementById('statSavedCount').textContent = `${appState.savedQuestions.length} ข้อ`;
+      document.getElementById('statWrongCount').textContent = `${appState.wrongQuestions.length} ข้อ`;
+
+      document.getElementById('subjectMasteryBars').innerHTML = ['TGAT1', 'TGAT2', 'TGAT3', 'TPAT3'].map(sub => {
+        const subAtt = appState.attempts.filter(a => a.category === sub);
+        const subAvg = subAtt.length > 0 ? Math.round(subAtt.reduce((acc, a) => acc + a.percent, 0) / subAtt.length) : 0;
+        return `
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm font-bold"><span>${sub}</span><span>${subAvg}%</span></div>
+            <div class="w-full h-3 rounded-full bg-slate-500/15 overflow-hidden">
+              <div style="width:${subAvg}%" class="h-full rounded-full ${sub === 'TPAT3' ? 'bg-[#0F766E]' : 'accent-bg'} transition-all duration-500"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('attemptHistoryBody').innerHTML = appState.attempts.map(att => `
+        <tr>
+          <td class="py-4 pr-4 font-semibold text-sm md:text-base">${att.examTitle}</td>
+          <td class="py-4 pr-4 text-sm opacity-70">${att.date}</td>
+          <td class="py-4 pr-4 text-sm font-bold">${att.score} / ${att.total}</td>
+          <td class="py-4 text-right font-bold text-sm"><span class="px-3 py-1 rounded-full bg-teal-500/15 text-[#0F766E] dark:text-teal-300">${att.percent}%</span></td>
+        </tr>`).join('');
+    }
+
+    function updateAuthUI() {
+      const user = appState.user;
+      if (user) {
+        const initials = (user.name || 'EM').slice(0, 2).toUpperCase();
+        document.getElementById('sidebarUserName').textContent = user.name;
+        document.getElementById('headerUserName').textContent = user.name;
+        document.getElementById('headerAvatar').textContent = initials;
+        document.getElementById('sidebarAuthBtn').innerHTML = `<i data-lucide="user-check" class="w-4 h-4"></i><span>จัดการบัญชีผู้ใช้</span>`;
+        document.getElementById('loggedOutSection').classList.add('hidden');
+        document.getElementById('loggedInSection').classList.remove('hidden');
+        document.getElementById('modalUserInitial').textContent = initials;
+        document.getElementById('modalUserDisplay').textContent = user.name;
+        document.getElementById('modalUserEmail').textContent = user.email;
+      } else {
+        document.getElementById('sidebarUserName').textContent = 'โหมดผู้เยี่ยมชม';
+        document.getElementById('headerUserName').textContent = 'ผู้เยี่ยมชม';
+        document.getElementById('headerAvatar').textContent = 'EM';
+        document.getElementById('sidebarAuthBtn').innerHTML = `<i data-lucide="user" class="w-4 h-4"></i><span>เข้าสู่ระบบ / จัดการบัญชี</span>`;
+        document.getElementById('loggedOutSection').classList.remove('hidden');
+        document.getElementById('loggedInSection').classList.add('hidden');
+      }
+      lucide.createIcons();
+    }
+    function openAuthModal() { document.getElementById('authModal').classList.remove('hidden'); document.getElementById('authModal').classList.add('flex'); }
+    function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); document.getElementById('authModal').classList.remove('flex'); }
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('authNameInput').value.trim();
+      const email = document.getElementById('authEmailInput').value.trim();
+      if (!name || !email) return;
+      appState.user = { name, email };
+      saveState(); updateAuthUI(); renderDashboard(); closeAuthModal();
+      showToast(`ยินดีต้อนรับ, ${name}!`);
+    }
+    function handleLogout() {
+      appState.user = null;
+      saveState(); updateAuthUI(); renderDashboard(); closeAuthModal();
+      showToast('ออกจากระบบเรียบร้อย');
+    }
+
+    // INIT
+    window.addEventListener('DOMContentLoaded', () => {
+      setDarkMode(appState.darkMode);
+      setAccentColor(appState.accentColor || 'navy');
+      setUiTheme(appState.uiTheme || 'standard');
+      applyLanguageUI();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
